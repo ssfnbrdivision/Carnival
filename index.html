@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -114,6 +114,7 @@
             <!-- Navigation Links -->
             <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-blue-100">
                 <a href="#about" class="hover:text-carnivalLime transition">About</a>
+                <a href="#schedule" class="hover:text-carnivalLime transition">Schedule</a>
                 <a href="#leaderboards" class="hover:text-carnivalLime transition">Leaderboards</a>
                 <a href="#register" class="hover:text-carnivalLime transition">Get Pass</a>
                 <a href="#find-pass" class="hover:text-carnivalLime transition">Find My Pass</a>
@@ -291,6 +292,36 @@
                 <div class="glass-panel rounded-2xl p-5">
                     <div class="text-carnivalLime font-display font-black text-2xl mb-1">03. Share & Refer</div>
                     <p class="text-sm text-blue-100">Share your pass on WhatsApp Status & Instagram and lift your Sector, Unit & Madrasa on the leaderboard.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENT SCHEDULE POSTERS SECTION (Auto-loads 1.png, 2.png, 3.png, ... from GitHub) -->
+        <section id="schedule" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-carnivalLime">
+                        <span class="w-2 h-2 rounded-full bg-carnivalLime"></span>
+                        Program Lineup
+                    </span>
+                    <h2 class="font-display font-black text-2xl sm:text-3xl text-white mt-1">Event Schedule Posters</h2>
+                    <p class="text-xs sm:text-sm text-blue-200 mt-1">Tap any poster to view full-screen or save to your device.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="schedule-count-pill" class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-bold text-blue-100">
+                        Loading posters...
+                    </span>
+                </div>
+            </div>
+
+            <!-- Responsive Posters Grid -->
+            <div id="schedule-posters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+            <!-- GitHub Upload Helper Note (Shown only when 1.png is not yet uploaded) -->
+            <div id="schedule-setup-hint" class="hidden mt-5 glass-panel rounded-2xl p-4 sm:p-5 border border-carnivalLime/35 text-xs sm:text-sm text-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="font-bold text-carnivalLime">GitHub Auto-Gallery Ready:</span>
+                    Upload your schedule posters named <code class="px-1.5 py-0.5 rounded bg-white/10 text-carnivalLime font-mono">1.png</code>, <code class="px-1.5 py-0.5 rounded bg-white/10 text-carnivalLime font-mono">2.png</code>, <code class="px-1.5 py-0.5 rounded bg-white/10 text-carnivalLime font-mono">3.png</code>... in the same GitHub folder as <code class="px-1.5 py-0.5 rounded bg-white/10 font-mono">index.html</code> and they will appear here automatically.
                 </div>
             </div>
         </section>
@@ -595,6 +626,38 @@
             </div>
         </section>
     </main>
+
+    <!-- FULL-SCREEN POSTER LIGHTBOX MODAL -->
+    <div id="poster-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#05124A]/90 backdrop-blur-md p-4">
+        <div class="relative w-full max-w-3xl flex flex-col items-center">
+            <!-- Top Bar -->
+            <div class="w-full flex items-center justify-between mb-3 px-1">
+                <span id="lightbox-caption" class="text-sm sm:text-base font-display font-bold text-carnivalLime">Schedule Poster 1</span>
+                <div class="flex items-center gap-2">
+                    <a id="lightbox-download" href="#" download class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-carnivalLime text-carnivalDark font-extrabold text-xs hover:bg-carnivalLimeHover transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                        <span>Save</span>
+                    </a>
+                    <button id="lightbox-close" type="button" aria-label="Close poster preview" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Image Container -->
+            <div class="relative w-full flex items-center justify-center">
+                <button id="lightbox-prev" type="button" aria-label="Previous poster" class="absolute left-2 sm:-left-12 z-10 p-2.5 rounded-full bg-[#09217C]/85 hover:bg-carnivalLime hover:text-carnivalDark text-white border border-white/25 transition shadow-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+                </button>
+
+                <img id="lightbox-img" src="" alt="Event schedule poster" class="max-h-[78vh] w-auto max-w-full rounded-2xl shadow-2xl border border-white/20 object-contain bg-[#0A248A]" />
+
+                <button id="lightbox-next" type="button" aria-label="Next poster" class="absolute right-2 sm:-right-12 z-10 p-2.5 rounded-full bg-[#09217C]/85 hover:bg-carnivalLime hover:text-carnivalDark text-white border border-white/25 transition shadow-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- FOOTER -->
     <footer class="border-t border-white/15 bg-[#071B6B]/85 py-10">
@@ -1440,6 +1503,27 @@
             // =========================================================================
             // 9. REGISTRATION FORM SUBMISSION
             // =========================================================================
+            function activatePassInUI(passObj, scrollToStudio = false) {
+                activePass = { ...passObj, isSample: false };
+
+                studioBadge.textContent = 'Official Pass Ready';
+                studioTitle.textContent = `${passObj.name}'s Pass`;
+                passIdPill.textContent = passObj.id;
+
+                myRefCodeEl.textContent = passObj.id;
+                myRefCountEl.textContent = String(getReferralCount(passObj.id));
+                refLinkInput.value = buildShareUrl(passObj.id);
+
+                renderPassCanvas(activePass);
+
+                if (scrollToStudio) {
+                    const studioEl = document.getElementById('pass-studio');
+                    if (studioEl) {
+                        studioEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            }
+
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 formError.classList.add('hidden');
@@ -1516,154 +1600,60 @@
             });
 
             // =========================================================================
-            // 10. FIND MY PASS LOOKUP
+            // 11B. EVENT SCHEDULE POSTERS AUTO-LOADER (1.png, 2.png, 3.png, ...)
             // =========================================================================
-            document.getElementById('find-pass-form').addEventListener('submit', function (e) {
-                e.preventDefault();
-                const lookupInput = document.getElementById('lookup-mobile');
-                const feedback = document.getElementById('lookup-feedback');
-                const mobile = lookupInput.value.replace(/\D/g, '').trim();
+            const POSTER_BASE_PATH = './'; // Change to './posters/' if you move PNGs into a subfolder
+            const MAX_SCHEDULE_POSTERS = 30;
+            let loadedPosters = [];
+            let currentLightboxIndex = 0;
 
-                feedback.classList.remove('hidden', 'bg-red-500/20', 'text-red-100', 'bg-carnivalLime/20', 'text-carnivalLime');
+            const scheduleGrid = document.getElementById('schedule-posters-grid');
+            const scheduleCountPill = document.getElementById('schedule-count-pill');
+            const scheduleSetupHint = document.getElementById('schedule-setup-hint');
+            const lightboxModal = document.getElementById('poster-lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxDownload = document.getElementById('lightbox-download');
+            const lightboxPrev = document.getElementById('lightbox-prev');
+            const lightboxNext = document.getElementById('lightbox-next');
 
-                if (!/^\d{10}$/.test(mobile)) {
-                    feedback.classList.add('bg-red-500/20', 'text-red-100');
-                    feedback.textContent = 'Please enter a valid 10-digit mobile number.';
-                    return;
-                }
-
-                const found = getSavedPasses()[mobile];
-                if (found) {
-                    feedback.classList.add('bg-carnivalLime/20', 'text-carnivalLime');
-                    feedback.textContent = `Pass found for ${found.name} (${found.id})! Loaded above.`;
-                    activatePassInUI(found, true);
-                    showToast(`Welcome back, ${found.name}!`);
-                } else {
-                    feedback.classList.add('bg-red-500/20', 'text-red-100');
-                    feedback.textContent = 'No pass found on this device for that number. Please register above to create your pass.';
-                }
-            });
-
-            // =========================================================================
-            // 11. DOWNLOAD PASS IMAGE & SHARE ACTIONS
-            // =========================================================================
-            function getPassFilename() {
-                const safeName = (activePass.name || 'Attendee').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '');
-                return `Smile-Carnival-Pass-${safeName || 'Guest'}.png`;
+            function probeImage(src) {
+                return new Promise((resolve) => {
+                    const img = new Image();
+                    img.onload = () => resolve(true);
+                    img.onerror = () => resolve(false);
+                    img.src = src;
+                });
             }
 
-            document.getElementById('btn-download-pass').addEventListener('click', function () {
-                if (activePass.isSample) {
-                    showToast('Fill in the registration form first to personalize your pass!', 'info');
-                    fullNameInput.focus();
-                    return;
-                }
-                try {
-                    const link = document.createElement('a');
-                    link.download = getPassFilename();
-                    link.href = canvas.toDataURL('image/png');
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    showToast('Program pass image downloaded!');
-                } catch (err) {
-                    console.error('Download failed:', err);
-                    showToast('Could not download image. Please try again.', 'error');
-                }
-            });
+            function openLightbox(index) {
+                if (!loadedPosters.length) return;
+                currentLightboxIndex = (index + loadedPosters.length) % loadedPosters.length;
+                const item = loadedPosters[currentLightboxIndex];
 
-            document.getElementById('btn-share-pass').addEventListener('click', async function () {
-                if (activePass.isSample) {
-                    showToast('Please register first to generate and share your personal pass!', 'info');
-                    fullNameInput.focus();
-                    return;
-                }
+                lightboxImg.src = item.src;
+                lightboxCaption.textContent = `${item.title} (${currentLightboxIndex + 1} / ${loadedPosters.length})`;
+                lightboxDownload.href = item.src;
+                lightboxDownload.download = item.filename;
 
-                const shareUrl = buildShareUrl(activePass.id);
-                const shareText = `🎉 I'm attending SMILE CARNIVAL by SSF Nilambur Division!\n📅 Dec 26, 2026 (Saturday) · 1:30 PM\n📍 Akampadam\n\nGet your free photo pass using my referral link:\n${shareUrl}`;
+                const showNav = loadedPosters.length > 1;
+                lightboxPrev.classList.toggle('hidden', !showNav);
+                lightboxNext.classList.toggle('hidden', !showNav);
 
-                // Try native Web Share API with image file (great on mobile!)
-                if (navigator.share && canvas.toBlob) {
-                    try {
-                        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-                        const file = new File([blob], getPassFilename(), { type: 'image/png' });
+                lightboxModal.classList.remove('hidden');
+                lightboxModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
 
-                        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                            await navigator.share({
-                                title: 'Smile Carnival 2026 – My Program Pass',
-                                text: shareText,
-                                files: [file]
-                            });
-                            showToast('Thanks for sharing your Smile Carnival pass!');
-                            return;
-                        } else {
-                            await navigator.share({
-                                title: 'Smile Carnival 2026 – SSF Nilambur Division',
-                                text: shareText,
-                                url: shareUrl
-                            });
-                            return;
-                        }
-                    } catch (err) {
-                        if (err && err.name === 'AbortError') return;
-                    }
-                }
+            function closeLightbox() {
+                lightboxModal.classList.add('hidden');
+                lightboxModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
 
-                // Graceful fallback: open WhatsApp share
-                const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-                window.open(waUrl, '_blank', 'noopener,noreferrer');
-                showToast('Opening WhatsApp! You can also attach your downloaded pass image.', 'info');
-            });
+            function renderPosterCards(posters, isPlaceholderMode = false) {
+                scheduleGrid.innerHTML = '';
 
-            // Copy Referral Link (Uses document.execCommand('copy') for universal iFrame compatibility)
-            document.getElementById('btn-copy-ref').addEventListener('click', function () {
-                if (activePass.isSample) {
-                    showToast('Register above to unlock your personal referral link!', 'info');
-                    fullNameInput.focus();
-                    return;
-                }
-                try {
-                    refLinkInput.select();
-                    refLinkInput.setSelectionRange(0, 99999);
-                    const copied = document.execCommand('copy');
-                    if (copied) {
-                        showToast('Referral link copied! Share it with your friends.');
-                    } else {
-                        showToast('Select and copy the link from the box.', 'info');
-                    }
-                } catch (err) {
-                    showToast('Please select and copy the link manually.', 'info');
-                }
-            });
-
-            // Refer via WhatsApp Button
-            document.getElementById('btn-whatsapp-refer').addEventListener('click', function () {
-                const shareUrl = buildShareUrl(activePass.isSample ? '' : activePass.id);
-                const inviterLine = activePass.isSample
-                    ? 'Let\'s Smile! Join me at SMILE CARNIVAL! 🎉'
-                    : `Let's Smile! ${activePass.name} invited you to SMILE CARNIVAL! 🎉`;
-
-                const msg = `${inviterLine}\n\n✨ *SMILE CARNIVAL*\n🏛️ SSF Nilambur Division\n📅 2026 ഡിസംബർ 26 ശനി · 1:30 PM\n📍 അകമ്പാടം (Akampadam)\n\nRegister now & get your instant Photo Pass:\n${shareUrl}`;
-                window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-            });
-
-            // =========================================================================
-            // 12. INITIALIZATION ON LOAD
-            // =========================================================================
-            window.addEventListener('load', function () {
-                checkUrlReferral();
-                updateCountdown();
-                renderLeaderboards();
-                setInterval(updateCountdown, 1000);
-
-                // Ensure Google Fonts are loaded before drawing initial preview pass
-                if (document.fonts && document.fonts.ready) {
-                    document.fonts.ready.then(() => renderPassCanvas(activePass));
-                } else {
-                    renderPassCanvas(activePass);
-                }
-            });
-        })();
-    </script>
-</body>
-</html>
+                posters.forEach((poster, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'group glass-panel rounded-3xl overflow-hidden shadow-card-glass border border-white/15 hover:border-carnivalLime/60 transition flex flex-col c
