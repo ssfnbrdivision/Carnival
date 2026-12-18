@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smile Carnival 2026 | SSF Nilambur Division – Get Your Pass</title>
+    <meta name="description" content="Register for Smile Carnival by SSF Nilambur Division on December 26, 2026 at Akampadam. Get your instant photo pass with QR code and refer friends." />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- QRious Library for crisp, CORS-safe QR code generation on Canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+    <!-- Google Fonts: Inter, Outfit (display), and Noto Sans Malayalam -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Malayalam', 'sans-serif'],
+                        display: ['Outfit', 'Inter', 'sans-serif'],
+                        ml: ['Noto Sans Malayalam', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        carnivalBlue: '#1543DF',
+                        carnivalDark: '#0A248A',
+                        carnivalLime: '#C9FA49',
+                        carnivalLimeHover: '#D8FF6B',
+                    },
+                    boxShadow: {
+                        'lime-glow': '0 10px 35px -5px rgba(201, 250, 73, 0.38)',
+                        'card-glass': '0 20px 50px -15px rgba(6, 20, 82, 0.55)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Custom subtle carnival background & glass effects */
+        body {
+            background: radial-gradient(circle at 85% 20%, rgba(201, 250, 73, 0.16) 0%, transparent 38%),
+                        radial-gradient(circle at 10% 75%, rgba(201, 250, 73, 0.12) 0%, transparent 35%),
+                        linear-gradient(155deg, #1646E8 0%, #1035B8 55%, #09217C 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .glass-input {
+            background: rgba(8, 26, 98, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            transition: all 0.2s ease;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            border-color: #C9FA49;
+            background: rgba(8, 26, 98, 0.72);
+            box-shadow: 0 0 0 3px rgba(201, 250, 73, 0.2);
+        }
+
+        /* Decorative ferris-wheel / carnival ring watermark */
+        .carnival-ring {
+            background-image: radial-gradient(circle, transparent 58%, rgba(255, 255, 255, 0.05) 59%, rgba(255, 255, 255, 0.05) 62%, transparent 63%);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-white font-sans antialiased selection:bg-carnivalLime selection:text-carnivalDark">
+
+    <!-- Toast Notification Container (No alert() ever used) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-2 sm:px-0"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0D2EA8]/80 backdrop-blur-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+            <!-- Brand / Let's Smile Logo -->
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <div class="w-11 h-11 rounded-xl bg-white p-1 border-2 border-white/80 shadow-md flex items-center justify-center overflow-hidden group-hover:border-carnivalLime transition">
+                    <img src="image.jpeg" alt="Let's Smile Logo" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+                    <!-- Fallback SVG Icon if image.jpeg is not yet uploaded -->
+                    <svg class="hidden w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="18" cy="12" r="3.5" fill="#65A30D"/>
+                        <path d="M8 17C11 23 25 23 28 17" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M12 22.5C15 25.5 21 25.5 24 22.5" stroke="#65A30D" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-display font-extrabold text-base sm:text-lg tracking-tight text-white">SMILE <span class="text-carnivalLime">CARNIVAL</span></span>
+                    <span class="block text-[11px] text-blue-200 font-medium tracking-wide">SSF Nilambur Division</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-blue-100">
+                <a href="#about" class="hover:text-carnivalLime transition">About</a>
+                <a href="#schedule" class="hover:text-carnivalLime transition">Schedule</a>
+                <a href="#leaderboards" class="hover:text-carnivalLime transition">Leaderboards</a>
+                <a href="#register" class="hover:text-carnivalLime transition">Get Pass</a>
+                <a href="#find-pass" class="hover:text-carnivalLime transition">Find My Pass</a>
+                <a href="#refer-section" class="hover:text-carnivalLime transition">Refer Friends</a>
+            </nav>
+
+            <!-- Primary Nav CTA -->
+            <div class="flex items-center gap-2">
+                <a href="#find-pass" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold text-white border border-white/25 hover:bg-white/10 transition">
+                    Find Pass
+                </a>
+                <a href="#register" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-carnivalLime text-carnivalDark hover:bg-carnivalLimeHover shadow-lime-glow transition">
+                    <span>Get Your Pass</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Referral Arrival Banner (Shown automatically when visiting via ?ref=CODE) -->
+    <div id="referral-welcome-banner" class="hidden bg-carnivalLime text-carnivalDark px-4 py-2.5 text-center text-xs sm:text-sm font-bold">
+        <span id="referral-welcome-text">You were invited by a friend! Register below to claim your Smile Carnival Pass.</span>
+    </div>
+
+    <!-- HERO SECTION -->
+    <main id="top" class="relative overflow-hidden">
+        <!-- Decorative glowing orbs matching poster -->
+        <div class="pointer-events-none absolute -right-24 top-48 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-carnivalLime/25 blur-3xl"></div>
+        <div class="pointer-events-none absolute -left-24 bottom-20 w-64 h-64 rounded-full bg-carnivalLime/15 blur-3xl"></div>
+
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 sm:pt-16 sm:pb-20">
+            <!-- Top Centenary Meta Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-8 sm:mb-10 pb-5 border-b border-white/15">
+                <div class="flex items-center gap-3">
+                    <div class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-ml font-semibold text-white">
+                        സമസ്ത സെന്റിനറി കോൺഫറൻസ് · 100 പ്രകാശ വർഷങ്ങൾ
+                    </div>
+                    <span class="hidden sm:inline-block text-xs text-blue-200 font-ml">
+                        2027 ജനുവരി 28, 29, 30, 31 · വാദി ഹറമൈൻ - മലപ്പുറം
+                    </span>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-white shadow-md border border-white/80">
+                    <img src="image.jpeg" alt="Let's Smile" class="h-8 sm:h-9 w-auto object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+                    <span class="hidden inline-flex items-center gap-2 text-xs font-bold text-carnivalDark">
+                        <span class="w-2 h-2 rounded-full bg-carnivalBlue"></span>
+                        <span>Let's Smile</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Column: Poster Typography & CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Poster-style SMILE CARNIVAL Title -->
+                    <div class="relative select-none">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-carnivalBlue border border-white/30 text-xs font-extrabold tracking-widest uppercase text-white mb-2 shadow-md">
+                            SSF NILAMBUR DIVISION PRESENTS
+                        </div>
+                        <h1 class="font-display font-black tracking-tight leading-[0.88] text-6xl sm:text-7xl md:text-8xl text-carnivalLime drop-shadow-sm">
+                            <span class="relative inline-block">
+                                CAR
+                                <span class="absolute left-0 top-1/2 -translate-y-1/2 -rotate-3 bg-[#1442D3] text-white text-sm sm:text-xl md:text-2xl font-black px-2.5 py-0.5 rounded-lg border-2 border-carnivalLime shadow-lg tracking-wider">
+                                    SMILE
+                                </span>
+                            </span>
+                            <br />
+                            <span>NIVAL</span>
+                        </h1>
+
+                        <!-- Poster Triple Wavy Lines SVG -->
+                        <div class="mt-4 flex items-center gap-2">
+                            <svg class="w-56 sm:w-72 h-6" viewBox="0 0 280 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 6C12 1 22 11 32 6C42 1 52 11 62 6C72 1 82 11 92 6" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M96 6C106 1 116 11 126 6C136 1 146 11 156 6C166 1 176 11 186 6" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M190 6C200 1 210 11 220 6C230 1 240 11 250 6C260 1 270 11 278 6" stroke="#C9FA49" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M2 16C12 11 22 21 32 16C42 11 52 21 62 16C72 11 82 21 92 16" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M96 16C106 11 116 21 126 16C136 11 146 21 156 16C166 11 176 21 186 16" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M190 16C200 11 210 21 220 16C230 11 240 21 250 16C260 11 270 21 278 16" stroke="#C9FA49" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Event Date, Time & Venue Pill Box (Matching Poster) -->
+                    <div class="inline-flex flex-wrap items-center gap-3 sm:gap-4 glass-panel rounded-2xl p-3.5 sm:p-4">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-white text-carnivalDark font-display font-black text-2xl sm:text-3xl leading-none">26</span>
+                            <span class="px-3 py-1.5 rounded-xl border border-white/40 font-ml font-bold text-lg sm:text-xl leading-none">ശനി</span>
+                        </div>
+                        <div class="h-9 w-px bg-white/20 hidden sm:block"></div>
+                        <div class="leading-tight">
+                            <p class="font-ml font-bold text-sm sm:text-base text-carnivalLime">2026 ഡിസംബർ · 1:30 PM</p>
+                            <p class="font-ml font-extrabold text-xl sm:text-2xl text-white">അകമ്പാടം <span class="text-sm font-sans font-medium text-blue-200">(Akampadam)</span></p>
+                        </div>
+                    </div>
+
+                    <p class="text-blue-100 text-sm sm:text-base max-w-xl leading-relaxed">
+                        Join the vibrant celebration of joy, brotherhood, and youth spirit on the road to the <strong>Samastha Centenary Conference</strong>. Register online in seconds to generate your personalized <strong>Smile Carnival Photo Pass</strong> with QR code and invite your friends!
+                    </p>
+
+                    <!-- Hero Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#register" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-carnivalLime text-carnivalDark font-extrabold text-sm sm:text-base hover:bg-carnivalLimeHover shadow-lime-glow transition transform hover:-translate-y-0.5 w-full sm:w-auto">
+                            <span>Book My Program Pass</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                        </a>
+                        <a href="#find-pass" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl glass-panel text-white font-bold text-sm sm:text-base hover:bg-white/15 transition w-full sm:w-auto">
+                            <svg class="w-5 h-5 text-carnivalLime" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                            <span>Find My Pass</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Countdown & Quick Stats Card (De Camp inspired) -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel rounded-3xl p-6 sm:p-7 shadow-card-glass relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-xs font-bold uppercase tracking-widest text-carnivalLime">Carnival Starts In</span>
+                            <span class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-blue-100">Free Entry · Pass Required</span>
+                        </div>
+
+                        <!-- Countdown Grid -->
+                        <div class="grid grid-cols-4 gap-2.5 sm:gap-3 text-center mb-6">
+                            <div class="rounded-2xl bg-[#09217C]/70 border border-white/15 p-3">
+                                <span id="cd-days" class="block font-display font-black text-2xl sm:text-3xl text-carnivalLime">00</span>
+                                <span class="text-[11px] uppercase tracking-wider text-blue-200">Days</span>
+                            </div>
+                            <div class="rounded-2xl bg-[#09217C]/70 border border-white/15 p-3">
+                                <span id="cd-hours" class="block font-display font-black text-2xl sm:text-3xl text-white">00</span>
+                                <span class="text-[11px] uppercase tracking-wider text-blue-200">Hours</span>
+                            </div>
+                            <div class="rounded-2xl bg-[#09217C]/70 border border-white/15 p-3">
+                                <span id="cd-mins" class="block font-display font-black text-2xl sm:text-3xl text-white">00</span>
+                                <span class="text-[11px] uppercase tracking-wider text-blue-200">Mins</span>
+                            </div>
+                            <div class="rounded-2xl bg-[#09217C]/70 border border-white/15 p-3">
+                                <span id="cd-secs" class="block font-display font-black text-2xl sm:text-3xl text-carnivalLime">00</span>
+                                <span class="text-[11px] uppercase tracking-wider text-blue-200">Secs</span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Info List -->
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="w-9 h-9 rounded-xl bg-carnivalLime/20 text-carnivalLime flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Akampadam (അകമ്പാടം)</p>
+                                    <p class="text-xs text-blue-200">Nilambur Division · Students Centre Nilambur</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="w-9 h-9 rounded-xl bg-carnivalLime/20 text-carnivalLime flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 14.625h4.5m-4.5 4.5h4.5m-2.25-2.25h2.25"/></svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Instant Photo Pass & QR</p>
+                                    <p class="text-xs text-blue-200">Download as HD image, share on WhatsApp & refer friends</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT / HIGHLIGHTS STRIP -->
+        <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="glass-panel rounded-2xl p-5">
+                    <div class="text-carnivalLime font-display font-black text-2xl mb-1">01. Register</div>
+                    <p class="text-sm text-blue-100">Enter your name, mobile number, sector, unit, madrasa, and upload a smiling photo.</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-5">
+                    <div class="text-carnivalLime font-display font-black text-2xl mb-1">02. Get Pass</div>
+                    <p class="text-sm text-blue-100">Instantly download your official Smile Carnival Pass image with your photo, details, and QR code.</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-5">
+                    <div class="text-carnivalLime font-display font-black text-2xl mb-1">03. Share & Refer</div>
+                    <p class="text-sm text-blue-100">Share your pass on WhatsApp Status & Instagram and lift your Sector, Unit & Madrasa on the leaderboard.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENT SCHEDULE POSTERS SECTION (Auto-loads 1.png, 2.png, 3.png, ... from GitHub) -->
+        <section id="schedule" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-carnivalLime">
+                        <span class="w-2 h-2 rounded-full bg-carnivalLime"></span>
+                        Program Lineup
+                    </span>
+                    <h2 class="font-display font-black text-2xl sm:text-3xl text-white mt-1">Event Schedule Posters</h2>
+                    <p class="text-xs sm:text-sm text-blue-200 mt-1">Tap any poster to view full-screen or save to your device.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="schedule-count-pill" class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-bold text-blue-100">
+                        Loading posters...
+                    </span>
+                </div>
+            </div>
+
+            <!-- Responsive Posters Grid -->
+            <div id="schedule-posters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+            <!-- GitHub Upload Helper Note (Shown only when 1.png is not yet uploaded) -->
+            <div id="schedule-setup-hint" class="hidden mt-5 glass-panel rounded-2xl p-4 sm:p-5 border border-carnivalLime/35 text-xs sm:text-sm text-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="font-bold text-carnivalLime">GitHub Auto-Gallery Ready:</span>
+                    Upload your schedule posters named <code class="px-1.5 py-0.5 rounded bg-white/10 text-carnivalLime font-mono">1.png</code>, <code class="px-1.5 py-0.5 rounded bg-white/10 text-carnivalLime font-mono">2.png</code>, <code class="px-1.5 py-0.5 rounded bg-white/10 text-carnivalLime font-mono">3.png</code>... in the same GitHub folder as <code class="px-1.5 py-0.5 rounded bg-white/10 font-mono">index.html</code> and they will appear here automatically.
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE LEADERBOARDS SECTION (Sector, Unit & Madrasa) -->
+        <section id="leaderboards" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-carnivalLime">
+                        <span class="w-2 h-2 rounded-full bg-carnivalLime animate-pulse"></span>
+                        Live Registration Standings
+                    </span>
+                    <h2 class="font-display font-black text-2xl sm:text-3xl text-white mt-1">Carnival Leaderboards</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-bold text-blue-100">
+                        Total Passes: <strong id="lb-total-count" class="text-carnivalLime ml-1">0</strong>
+                    </span>
+                    <a href="#register" class="px-3.5 py-1.5 rounded-xl bg-carnivalLime text-carnivalDark text-xs font-extrabold hover:bg-carnivalLimeHover transition">
+                        + Boost Your Rank
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile Filter Tabs -->
+            <div class="flex lg:hidden gap-2 mb-4 overflow-x-auto pb-1">
+                <button type="button" data-lb-tab="all" class="lb-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-carnivalLime text-carnivalDark shrink-0 transition">All Boards</button>
+                <button type="button" data-lb-tab="sector" class="lb-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-blue-100 hover:bg-white/20 shrink-0 transition">Sector</button>
+                <button type="button" data-lb-tab="unit" class="lb-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-blue-100 hover:bg-white/20 shrink-0 transition">Unit</button>
+                <button type="button" data-lb-tab="madrasa" class="lb-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-blue-100 hover:bg-white/20 shrink-0 transition">Madrasa</button>
+            </div>
+
+            <!-- Three Leaderboard Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- Sector Leaderboard -->
+                <div id="lb-card-sector" class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card-glass flex flex-col">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/15">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-carnivalLime/20 text-carnivalLime flex items-center justify-center font-display font-black text-base">S</div>
+                            <div>
+                                <h3 class="font-display font-extrabold text-lg text-white leading-tight">Sector Leaderboard</h3>
+                                <p class="text-[11px] text-blue-200">Top Sectors · Nilambur Division</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-bold text-carnivalLime">Top 5</span>
+                    </div>
+                    <div id="lb-list-sector" class="space-y-3 flex-1"></div>
+                </div>
+
+                <!-- Unit Leaderboard -->
+                <div id="lb-card-unit" class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card-glass flex flex-col">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/15">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-carnivalLime/20 text-carnivalLime flex items-center justify-center font-display font-black text-base">U</div>
+                            <div>
+                                <h3 class="font-display font-extrabold text-lg text-white leading-tight">Unit Leaderboard</h3>
+                                <p class="text-[11px] text-blue-200">Top Participating Units</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-bold text-carnivalLime">Top 5</span>
+                    </div>
+                    <div id="lb-list-unit" class="space-y-3 flex-1"></div>
+                </div>
+
+                <!-- Madrasa Leaderboard -->
+                <div id="lb-card-madrasa" class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card-glass flex flex-col">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/15">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-carnivalLime/20 text-carnivalLime flex items-center justify-center font-display font-black text-base">M</div>
+                            <div>
+                                <h3 class="font-display font-extrabold text-lg text-white leading-tight">Madrasa Leaderboard</h3>
+                                <p class="text-[11px] text-blue-200">Top Madrasas by Registrations</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-bold text-carnivalLime">Top 5</span>
+                    </div>
+                    <div id="lb-list-madrasa" class="space-y-3 flex-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGISTRATION COUNTER SECTION (De Camp inspired) -->
+        <section id="register" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Registration Form Column -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 shadow-card-glass">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-carnivalLime">Pass Counter · Let's Smile</span>
+                            <h2 class="font-display font-black text-2xl sm:text-3xl text-white mt-1">Get Your Carnival Pass</h2>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-carnivalLime/15 border border-carnivalLime/40 text-carnivalLime text-xs font-bold">
+                            Instant Image Pass
+                        </span>
+                    </div>
+
+                    <form id="registration-form" class="space-y-5" novalidate>
+                        <!-- Photo Upload Box -->
+                        <div class="p-4 rounded-2xl bg-[#09217C]/50 border border-dashed border-white/30 hover:border-carnivalLime transition">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-blue-200 mb-3">
+                                Your Photo for the Pass <span class="text-carnivalLime">(Recommended)</span>
+                            </label>
+                            <div class="flex flex-col sm:flex-row items-center gap-4">
+                                <div id="photo-preview-wrapper" class="w-24 h-24 rounded-2xl bg-white/10 border-2 border-carnivalLime/60 overflow-hidden flex items-center justify-center shrink-0">
+                                    <img id="photo-preview-img" class="hidden w-full h-full object-cover" alt="Selected profile preview" />
+                                    <svg id="photo-placeholder-icon" class="w-10 h-10 text-blue-200/70" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/>
+                                    </svg>
+                                </div>
+                                <div class="text-center sm:text-left flex-1">
+                                    <label for="photo-input" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-carnivalDark font-bold text-xs sm:text-sm cursor-pointer hover:bg-carnivalLime transition">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+                                        <span>Upload / Take Photo</span>
+                                    </label>
+                                    <input id="photo-input" type="file" accept="image/*" class="hidden" />
+                                    <p id="photo-status-text" class="text-xs text-blue-200 mt-2">JPG or PNG. Your photo stays safely on your device to render your pass.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Full Name -->
+                        <div>
+                            <label for="full-name" class="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1.5">Full Name *</label>
+                            <input id="full-name" type="text" required placeholder="e.g. Muhammed Ameen" class="glass-input w-full rounded-xl px-4 py-3 text-sm sm:text-base text-white placeholder-blue-300/60" />
+                        </div>
+
+                        <!-- Mobile / WhatsApp Number & Sector -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="mobile-number" class="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1.5">Mobile / WhatsApp Number *</label>
+                                <div class="flex">
+                                    <span class="inline-flex items-center px-3 rounded-l-xl bg-white/10 border border-r-0 border-white/20 text-sm font-bold text-carnivalLime">+91</span>
+                                    <input id="mobile-number" type="tel" inputmode="numeric" maxlength="10" required placeholder="9876543210" class="glass-input w-full rounded-r-xl px-3.5 py-3 text-sm sm:text-base text-white placeholder-blue-300/60" />
+                                </div>
+                                <p class="text-[11px] text-blue-200/80 mt-1">Used to retrieve your pass anytime.</p>
+                            </div>
+
+                            <div>
+                                <label for="sector-select" class="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1.5">Sector *</label>
+                                <select id="sector-select" required class="glass-input w-full rounded-xl px-4 py-3 text-sm sm:text-base text-white">
+                                    <option value="" disabled selected class="bg-[#0A248A] text-blue-200">Select Sector</option>
+                                    <option value="Akampadam" class="bg-[#0A248A] text-white">Akampadam</option>
+                                    <option value="Amarambalam" class="bg-[#0A248A] text-white">Amarambalam</option>
+                                    <option value="Chaliyar" class="bg-[#0A248A] text-white">Chaliyar</option>
+                                    <option value="Chungathara" class="bg-[#0A248A] text-white">Chungathara</option>
+                                    <option value="Edakkara" class="bg-[#0A248A] text-white">Edakkara</option>
+                                    <option value="Eranhimangad" class="bg-[#0A248A] text-white">Eranhimangad</option>
+                                    <option value="Karulai" class="bg-[#0A248A] text-white">Karulai</option>
+                                    <option value="Mampad" class="bg-[#0A248A] text-white">Mampad</option>
+                                    <option value="Moothedam" class="bg-[#0A248A] text-white">Moothedam</option>
+                                    <option value="Nilambur" class="bg-[#0A248A] text-white">Nilambur</option>
+                                    <option value="Pookkottumpadam" class="bg-[#0A248A] text-white">Pookkottumpadam</option>
+                                    <option value="Pothukallu" class="bg-[#0A248A] text-white">Pothukallu</option>
+                                    <option value="Vazhikkadavu" class="bg-[#0A248A] text-white">Vazhikkadavu</option>
+                                    <option value="Other" class="bg-[#0A248A] text-white">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Unit & Madrasa Name -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="unit-name" class="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1.5">Unit *</label>
+                                <input id="unit-name" type="text" required placeholder="e.g. Eranhimangad" class="glass-input w-full rounded-xl px-4 py-3 text-sm sm:text-base text-white placeholder-blue-300/60" />
+                            </div>
+
+                            <div>
+                                <label for="madrasa-name" class="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1.5">Madrasa Name *</label>
+                                <input id="madrasa-name" type="text" required placeholder="e.g. Darul Uloom Madrasa" class="glass-input w-full rounded-xl px-4 py-3 text-sm sm:text-base text-white placeholder-blue-300/60" />
+                            </div>
+                        </div>
+
+                        <!-- Category & Referral Code -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="category" class="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1.5">Participant Role</label>
+                                <select id="category" class="glass-input w-full rounded-xl px-4 py-3 text-sm sm:text-base text-white">
+                                    <option value="Delegate" class="bg-[#0A248A] text-white">Delegate / Participant</option>
+                                    <option value="Student" class="bg-[#0A248A] text-white">Student</option>
+                                    <option value="SSF Worker" class="bg-[#0A248A] text-white">SSF Unit / Sector Worker</option>
+                                    <option value="Volunteer" class="bg-[#0A248A] text-white">Volunteer</option>
+                                    <option value="Guest" class="bg-[#0A248A] text-white">Special Guest</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="referred-by" class="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1.5">Referral Code <span class="text-blue-300 font-normal">(Optional)</span></label>
+                                <input id="referred-by" type="text" placeholder="e.g. SC26-8421" class="glass-input w-full rounded-xl px-4 py-3 text-sm sm:text-base text-white uppercase placeholder-blue-300/60" />
+                            </div>
+                        </div>
+
+                        <!-- Inline Form Error Box -->
+                        <div id="form-error" class="hidden rounded-xl bg-red-500/20 border border-red-400/50 text-red-100 px-4 py-3 text-xs sm:text-sm font-medium"></div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-carnivalLime text-carnivalDark font-display font-black text-base sm:text-lg hover:bg-carnivalLimeHover shadow-lime-glow transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>Generate My Smile Carnival Pass</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                        </button>
+
+                        <p class="text-center text-xs text-blue-200">
+                            Already registered? <a href="#find-pass" class="text-carnivalLime font-bold underline underline-offset-2">Find your pass here</a>.
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Right Column: Live Pass Preview & Output Studio -->
+                <div id="pass-studio" class="lg:col-span-5 space-y-5">
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card-glass">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span id="studio-badge" class="text-[11px] font-bold uppercase tracking-widest text-carnivalLime">Live Pass Preview</span>
+                                <h3 id="studio-title" class="font-display font-extrabold text-xl text-white">Your Official Pass</h3>
+                            </div>
+                            <span id="pass-id-pill" class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-mono font-bold text-carnivalLime">
+                                SAMPLE
+                            </span>
+                        </div>
+
+                        <!-- Responsive Canvas Container -->
+                        <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-[#0A248A] mx-auto max-w-[380px]">
+                            <canvas id="pass-canvas" width="1080" height="1520" class="w-full h-auto block"></canvas>
+                        </div>
+
+                        <!-- Action Buttons (Active after registration, also works on preview) -->
+                        <div id="pass-actions" class="mt-5 space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button id="btn-download-pass" type="button" class="w-full py-3 px-4 rounded-xl bg-carnivalLime text-carnivalDark font-extrabold text-sm hover:bg-carnivalLimeHover shadow-lime-glow transition flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                                    <span>Download Pass</span>
+                                </button>
+                                <button id="btn-share-pass" type="button" class="w-full py-3 px-4 rounded-xl bg-white text-carnivalDark font-extrabold text-sm hover:bg-blue-50 transition flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
+                                    <span>Share Pass</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REFER FRIENDS SECTION -->
+        <section id="refer-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-card-glass border border-carnivalLime/30">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-carnivalLime/20 text-carnivalLime text-xs font-bold uppercase tracking-wider">
+                            Spread the Smile · Refer Friends
+                        </span>
+                        <h2 class="font-display font-black text-2xl sm:text-3xl text-white">Invite Your Friends to Smile Carnival!</h2>
+                        <p class="text-sm sm:text-base text-blue-100 leading-relaxed">
+                            Share your personal referral link on WhatsApp groups and with friends. When they open your link, your referral code is automatically applied to their pass registration.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4 pt-1 text-xs sm:text-sm">
+                            <div class="px-3.5 py-2 rounded-xl bg-[#09217C]/70 border border-white/15">
+                                Your Code: <strong id="my-ref-code" class="text-carnivalLime font-mono ml-1">Register First</strong>
+                            </div>
+                            <div class="px-3.5 py-2 rounded-xl bg-[#09217C]/70 border border-white/15">
+                                Friends Invited (This Device): <strong id="my-ref-count" class="text-carnivalLime ml-1">0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-3">
+                        <label for="referral-link-input" class="block text-xs font-bold uppercase tracking-wider text-blue-200">Your Personal Referral Link</label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input id="referral-link-input" type="text" readonly value="Register above to unlock your referral link" class="glass-input flex-1 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-blue-100 font-mono" />
+                            <button id="btn-copy-ref" type="button" class="px-4 py-3 rounded-xl bg-white text-carnivalDark font-bold text-xs sm:text-sm hover:bg-carnivalLime transition shrink-0">
+                                Copy Link
+                            </button>
+                        </div>
+                        <button id="btn-whatsapp-refer" type="button" class="w-full py-3.5 px-5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375h.594c.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.625.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.359 2.422 1.516.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.578.344.078.125.078.734-.172 1.438z"/></svg>
+                            <span>Invite Friends on WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FIND MY PASS SECTION (De Camp Lost & Found inspired) -->
+        <section id="find-pass" class="max-w-3xl mx-auto px-4 sm:px-6 py-10 pb-20">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-card-glass text-center">
+                <span class="text-xs font-bold uppercase tracking-widest text-carnivalLime">Already Registered?</span>
+                <h2 class="font-display font-black text-2xl sm:text-3xl text-white mt-1 mb-2">Find My Program Pass</h2>
+                <p class="text-sm text-blue-200 mb-6">Enter your registered 10-digit mobile number to instantly reload and download your pass again.</p>
+
+                <form id="find-pass-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                    <div class="flex flex-1">
+                        <span class="inline-flex items-center px-3 rounded-l-xl bg-white/10 border border-r-0 border-white/20 text-sm font-bold text-carnivalLime">+91</span>
+                        <input id="lookup-mobile" type="tel" inputmode="numeric" maxlength="10" required placeholder="Registered mobile number" class="glass-input w-full rounded-r-xl px-3.5 py-3 text-sm sm:text-base text-white placeholder-blue-300/60" />
+                    </div>
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-carnivalLime text-carnivalDark font-extrabold text-sm hover:bg-carnivalLimeHover transition shrink-0">
+                        Find Pass
+                    </button>
+                </form>
+
+                <div id="lookup-feedback" class="hidden mt-4 text-xs sm:text-sm font-medium rounded-xl px-4 py-2.5 max-w-md mx-auto"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FULL-SCREEN POSTER LIGHTBOX MODAL -->
+    <div id="poster-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#05124A]/90 backdrop-blur-md p-4">
+        <div class="relative w-full max-w-3xl flex flex-col items-center">
+            <!-- Top Bar -->
+            <div class="w-full flex items-center justify-between mb-3 px-1">
+                <span id="lightbox-caption" class="text-sm sm:text-base font-display font-bold text-carnivalLime">Schedule Poster 1</span>
+                <div class="flex items-center gap-2">
+                    <a id="lightbox-download" href="#" download class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-carnivalLime text-carnivalDark font-extrabold text-xs hover:bg-carnivalLimeHover transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                        <span>Save</span>
+                    </a>
+                    <button id="lightbox-close" type="button" aria-label="Close poster preview" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Image Container -->
+            <div class="relative w-full flex items-center justify-center">
+                <button id="lightbox-prev" type="button" aria-label="Previous poster" class="absolute left-2 sm:-left-12 z-10 p-2.5 rounded-full bg-[#09217C]/85 hover:bg-carnivalLime hover:text-carnivalDark text-white border border-white/25 transition shadow-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+                </button>
+
+                <img id="lightbox-img" src="" alt="Event schedule poster" class="max-h-[78vh] w-auto max-w-full rounded-2xl shadow-2xl border border-white/20 object-contain bg-[#0A248A]" />
+
+                <button id="lightbox-next" type="button" aria-label="Next poster" class="absolute right-2 sm:-right-12 z-10 p-2.5 rounded-full bg-[#09217C]/85 hover:bg-carnivalLime hover:text-carnivalDark text-white border border-white/25 transition shadow-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/15 bg-[#071B6B]/85 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+            <div>
+                <h3 class="font-display font-black text-lg tracking-wide text-white">SSF NILAMBUR DIVISION</h3>
+                <p class="text-xs sm:text-sm text-blue-200 mt-1">Students Centre Nilambur · Akampadam · Dec 26, 2026 (1:30 PM)</p>
+                <p class="text-xs text-blue-300/80 mt-1 font-ml">സമസ്ത സെന്റിനറി കോൺഫറൻസ് · 2027 ജനുവരി 28–31 · വാദി ഹറമൈൻ, മലപ്പുറം</p>
+            </div>
+            <div class="flex flex-col sm:items-end gap-1 text-xs sm:text-sm text-blue-200">
+                <a href="https://ssfnbrdivision.com" target="_blank" rel="noopener noreferrer" class="text-carnivalLime hover:underline font-semibold">www.ssfnbrdivision.com</a>
+                <span>www.ssfnilamburdivision.com</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- APPLICATION SCRIPT -->
+    <script>
+        (function () {
+            'use strict';
+
+            // =========================================================================
+            // 1. STATE & CONSTANTS
+            // =========================================================================
+            const STORAGE_KEY = 'smile_carnival_2026_passes_v1';
+            const REF_COUNTS_KEY = 'smile_carnival_2026_ref_counts_v1';
+
+            // Event target: December 26, 2026, 1:30 PM IST (+05:30)
+            const EVENT_DATE = new Date('2026-12-26T13:30:00+05:30').getTime();
+
+            // Active pass state (starts with a clean sample preview)
+            let activePass = {
+                id: 'SC26-DEMO',
+                name: 'Your Name Here',
+                mobile: '',
+                sector: 'Nilambur',
+                unit: 'Akampadam',
+                madrasa: 'Sunni Madrasa',
+                category: 'Delegate',
+                referredBy: '',
+                photoDataUrl: null,
+                isSample: true
+            };
+
+            // Initial leaderboard seed entries so the home page boards display immediately
+            // and update live whenever new registrations are submitted
+            const SEED_LEADERBOARD = {
+                sectors: {
+                    'Akampadam': 48,
+                    'Nilambur': 42,
+                    'Eranhimangad': 36,
+                    'Chungathara': 29,
+                    'Edakkara': 24,
+                    'Mampad': 19
+                },
+                units: {
+                    'Akampadam Town': 26,
+                    'Eranhimangad': 22,
+                    'Nilambur Town': 19,
+                    'Chungathara': 16,
+                    'Pothukallu': 13
+                },
+                madrasas: {
+                    'Darul Uloom Madrasa': 24,
+                    'Noorul Islam Madrasa': 21,
+                    'Hidayathul Islam Madrasa': 18,
+                    'Mambaul Huda Madrasa': 15,
+                    'Sirajul Huda Madrasa': 12
+                }
+            };
+
+            let uploadedPhotoDataUrl = null;
+
+            // Preload official Let's Smile logo (image.jpeg) for the generated Program Pass
+            let letsSmileLogoImg = null;
+            function preloadLetsSmileLogo() {
+                const logo = new Image();
+                logo.onload = function () {
+                    letsSmileLogoImg = logo;
+                    renderPassCanvas(activePass);
+                };
+                logo.onerror = function () {
+                    letsSmileLogoImg = null;
+                };
+                logo.src = 'image.jpeg';
+            }
+
+            // DOM Elements
+            const canvas = document.getElementById('pass-canvas');
+            const ctx = canvas.getContext('2d');
+            const form = document.getElementById('registration-form');
+            const formError = document.getElementById('form-error');
+            const photoInput = document.getElementById('photo-input');
+            const photoPreviewImg = document.getElementById('photo-preview-img');
+            const photoPlaceholderIcon = document.getElementById('photo-placeholder-icon');
+            const photoStatusText = document.getElementById('photo-status-text');
+
+            const fullNameInput = document.getElementById('full-name');
+            const mobileInput = document.getElementById('mobile-number');
+            const sectorSelect = document.getElementById('sector-select');
+            const unitInput = document.getElementById('unit-name');
+            const madrasaInput = document.getElementById('madrasa-name');
+            const categoryInput = document.getElementById('category');
+            const referredByInput = document.getElementById('referred-by');
+
+            const studioBadge = document.getElementById('studio-badge');
+            const studioTitle = document.getElementById('studio-title');
+            const passIdPill = document.getElementById('pass-id-pill');
+
+            const myRefCodeEl = document.getElementById('my-ref-code');
+            const myRefCountEl = document.getElementById('my-ref-count');
+            const refLinkInput = document.getElementById('referral-link-input');
+
+            // =========================================================================
+            // 2. TOAST NOTIFICATION HELPER (Never uses alert/confirm)
+            // =========================================================================
+            function showToast(message, type = 'success') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                const styles = type === 'error'
+                    ? 'bg-red-600 text-white border-red-400'
+                    : type === 'info'
+                        ? 'bg-[#0A248A] text-white border-carnivalLime/60'
+                        : 'bg-carnivalLime text-carnivalDark border-white';
+
+                toast.className = `pointer-events-auto rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold border shadow-xl transition-all duration-300 transform translate-y-0 opacity-100 ${styles}`;
+                toast.textContent = message;
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', '-translate-y-2');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3200);
+            }
+
+            // =========================================================================
+            // 3. LOCAL STORAGE HELPERS
+            // =========================================================================
+            function getSavedPasses() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+                } catch (e) {
+                    return {};
+                }
+            }
+
+            function savePassToStorage(passObj) {
+                try {
+                    const all = getSavedPasses();
+                    all[passObj.mobile] = passObj;
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+                } catch (e) {
+                    // If quota exceeded due to large image, store without photo data URL
+                    try {
+                        const all = getSavedPasses();
+                        const compact = { ...passObj, photoDataUrl: null };
+                        all[passObj.mobile] = compact;
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+                    } catch (err) {
+                        console.warn('Storage unavailable:', err);
+                    }
+                }
+            }
+
+            function incrementReferralCount(refCode) {
+                if (!refCode) return;
+                try {
+                    const counts = JSON.parse(localStorage.getItem(REF_COUNTS_KEY) || '{}');
+                    const key = refCode.toUpperCase();
+                    counts[key] = (counts[key] || 0) + 1;
+                    localStorage.setItem(REF_COUNTS_KEY, JSON.stringify(counts));
+                } catch (e) {
+                    console.warn('Could not update referral count:', e);
+                }
+            }
+
+            function getReferralCount(refCode) {
+                try {
+                    const counts = JSON.parse(localStorage.getItem(REF_COUNTS_KEY) || '{}');
+                    return counts[refCode.toUpperCase()] || 0;
+                } catch (e) {
+                    return 0;
+                }
+            }
+
+            // =========================================================================
+            // 4. URL REFERRAL DETECTION
+            // =========================================================================
+            function checkUrlReferral() {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    const ref = params.get('ref');
+                    if (ref && ref.trim().length >= 3) {
+                        const cleanRef = ref.trim().toUpperCase().slice(0, 20);
+                        referredByInput.value = cleanRef;
+                        const banner = document.getElementById('referral-welcome-banner');
+                        const bannerText = document.getElementById('referral-welcome-text');
+                        bannerText.textContent = `You were invited with referral code ${cleanRef}! Register below to get your Smile Carnival Pass.`;
+                        banner.classList.remove('hidden');
+                    }
+                } catch (e) {
+                    console.warn('URL parse error:', e);
+                }
+            }
+
+            function buildShareUrl(passId) {
+                try {
+                    const base = window.location.origin && window.location.origin !== 'null'
+                        ? `${window.location.origin}${window.location.pathname}`
+                        : 'https://ssfnbrdivision.com/smile-carnival/';
+                    return passId && passId !== 'SC26-DEMO'
+                        ? `${base}?ref=${encodeURIComponent(passId)}`
+                        : base;
+                } catch (e) {
+                    return `https://ssfnbrdivision.com/?ref=${encodeURIComponent(passId || 'SMILE')}`;
+                }
+            }
+
+            // =========================================================================
+            // 5. LIVE COUNTDOWN TIMER
+            // =========================================================================
+            function updateCountdown() {
+                const now = Date.now();
+                const diff = EVENT_DATE - now;
+
+                const daysEl = document.getElementById('cd-days');
+                const hoursEl = document.getElementById('cd-hours');
+                const minsEl = document.getElementById('cd-mins');
+                const secsEl = document.getElementById('cd-secs');
+
+                if (diff <= 0) {
+                    daysEl.textContent = '00';
+                    hoursEl.textContent = '00';
+                    minsEl.textContent = '00';
+                    secsEl.textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minsEl.textContent = String(mins).padStart(2, '0');
+                secsEl.textContent = String(secs).padStart(2, '0');
+            }
+
+            // =========================================================================
+            // 6. PHOTO UPLOAD HANDLER (Resizes cleanly to keep memory/storage light)
+            // =========================================================================
+            photoInput.addEventListener('change', function (e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+
+                if (!file.type.startsWith('image/')) {
+                    showToast('Please select a valid image file (JPG or PNG).', 'error');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    const img = new Image();
+                    img.onload = function () {
+                        // Resize to max 600x600 square-friendly canvas for fast rendering
+                        const maxDim = 600;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > h && w > maxDim) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else if (h >= w && h > maxDim) {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+
+                        const tmpCanvas = document.createElement('canvas');
+                        tmpCanvas.width = w;
+                        tmpCanvas.height = h;
+                        tmpCanvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+                        uploadedPhotoDataUrl = tmpCanvas.toDataURL('image/jpeg', 0.9);
+                        photoPreviewImg.src = uploadedPhotoDataUrl;
+                        photoPreviewImg.classList.remove('hidden');
+                        photoPlaceholderIcon.classList.add('hidden');
+                        photoStatusText.textContent = `Photo ready: ${file.name}`;
+
+                        // Update live preview immediately
+                        activePass.photoDataUrl = uploadedPhotoDataUrl;
+                        renderPassCanvas(activePass);
+                    };
+                    img.src = evt.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // Live preview sync while typing
+            [fullNameInput, sectorSelect, unitInput, madrasaInput, categoryInput].forEach((input) => {
+                input.addEventListener('input', () => {
+                    if (activePass.isSample) {
+                        activePass.name = fullNameInput.value.trim() || 'Your Name Here';
+                        activePass.sector = sectorSelect.value || 'Nilambur';
+                        activePass.unit = unitInput.value.trim() || 'Akampadam';
+                        activePass.madrasa = madrasaInput.value.trim() || 'Sunni Madrasa';
+                        activePass.category = categoryInput.value || 'Delegate';
+                        renderPassCanvas(activePass);
+                    }
+                });
+            });
+
+            // =========================================================================
+            // 7. HIGH-RES PROGRAM PASS CANVAS RENDERER (1080 x 1520 Poster Ratio)
+            // =========================================================================
+            function drawRoundedRect(context, x, y, width, height, radius) {
+                context.beginPath();
+                context.moveTo(x + radius, y);
+                context.lineTo(x + width - radius, y);
+                context.quadraticCurveTo(x + width, y, x + width, y + radius);
+                context.lineTo(x + width, y + height - radius);
+                context.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                context.lineTo(x + radius, y + height);
+                context.quadraticCurveTo(x, y + height, x, y + height - radius);
+                context.lineTo(x, y + radius);
+                context.quadraticCurveTo(x, y, x + radius, y);
+                context.closePath();
+            }
+
+            function drawWaveLine(context, startX, startY, width, segments, amp, color, lineWidth) {
+                context.save();
+                context.beginPath();
+                context.strokeStyle = color;
+                context.lineWidth = lineWidth;
+                context.lineCap = 'round';
+                const step = width / segments;
+                context.moveTo(startX, startY);
+                for (let i = 0; i < segments; i++) {
+                    const x1 = startX + i * step + step / 2;
+                    const y1 = i % 2 === 0 ? startY - amp : startY + amp;
+                    const x2 = startX + (i + 1) * step;
+                    const y2 = startY;
+                    context.quadraticCurveTo(x1, y1, x2, y2);
+                }
+                context.stroke();
+                context.restore();
+            }
+
+            function drawImageCoverCircle(context, img, cx, cy, radius) {
+                context.save();
+                context.beginPath();
+                context.arc(cx, cy, radius, 0, Math.PI * 2);
+                context.closePath();
+                context.clip();
+
+                const size = radius * 2;
+                const imgRatio = img.width / img.height;
+                let drawW, drawH, offsetX, offsetY;
+
+                if (imgRatio > 1) {
+                    drawH = size;
+                    drawW = size * imgRatio;
+                    offsetX = cx - drawW / 2;
+                    offsetY = cy - radius;
+                } else {
+                    drawW = size;
+                    drawH = size / imgRatio;
+                    offsetX = cx - radius;
+                    offsetY = cy - drawH / 2;
+                }
+
+                context.drawImage(img, offsetX, offsetY, drawW, drawH);
+                context.restore();
+            }
+
+            function renderPassCanvas(passData) {
+                try {
+                    const W = canvas.width;  // 1080
+                    const H = canvas.height; // 1520
+
+                    // --- 1. Background Royal Blue Gradient (Poster Matched) ---
+                    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+                    bgGrad.addColorStop(0, '#1646E8');
+                    bgGrad.addColorStop(0.55, '#1238C5');
+                    bgGrad.addColorStop(1, '#09217C');
+                    ctx.fillStyle = bgGrad;
+                    ctx.fillRect(0, 0, W, H);
+
+                    // --- 2. Decorative Lime Glow Orbs & Geometric Carnival Rings ---
+                    ctx.save();
+                    const orb1 = ctx.createRadialGradient(W - 80, H - 320, 20, W - 80, H - 320, 340);
+                    orb1.addColorStop(0, 'rgba(201, 250, 73, 0.42)');
+                    orb1.addColorStop(1, 'rgba(201, 250, 73, 0)');
+                    ctx.fillStyle = orb1;
+                    ctx.fillRect(0, 0, W, H);
+
+                    const orb2 = ctx.createRadialGradient(40, H - 500, 10, 40, H - 500, 260);
+                    orb2.addColorStop(0, 'rgba(201, 250, 73, 0.25)');
+                    orb2.addColorStop(1, 'rgba(201, 250, 73, 0)');
+                    ctx.fillStyle = orb2;
+                    ctx.fillRect(0, 0, W, H);
+
+                    // Subtle Ferris Wheel Ring Watermark
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+                    ctx.lineWidth = 6;
+                    ctx.beginPath();
+                    ctx.arc(W - 110, 410, 190, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(W - 110, 410, 130, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    // --- 3. Outer Pass Border Frame ---
+                    ctx.save();
+                    drawRoundedRect(ctx, 36, 36, W - 72, H - 72, 42);
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                    ctx.restore();
+
+                    // --- 4. Top Header: Samastha Centenary & Let's Smile Badge ---
+                    ctx.save();
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = '700 26px "Noto Sans Malayalam", "Inter", sans-serif';
+                    ctx.fillText('സമസ്ത സെന്റിനറി കോൺഫറൻസ്', 76, 104);
+
+                    ctx.fillStyle = '#BFDBFE';
+                    ctx.font = '600 20px "Noto Sans Malayalam", "Inter", sans-serif';
+                    ctx.fillText('100 പ്രകാശ വർഷങ്ങൾ · 2027 ജനുവരി 28-31 · വാദി ഹറമൈൻ', 76, 138);
+
+                    // Let's Smile Pill Badge (Top Right)
+                    const badgeX = W - 274;
+                    const badgeY = 66;
+                    const badgeW = 200;
+                    const badgeH = 84;
+
+                    if (letsSmileLogoImg && letsSmileLogoImg.complete && letsSmileLogoImg.naturalWidth > 0) {
+                        // Crisp white rounded card showcasing official image.jpeg logo
+                        drawRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, 22);
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fill();
+                        ctx.strokeStyle = '#C9FA49';
+                        ctx.lineWidth = 3;
+                        ctx.stroke();
+
+                        // Fit image.jpeg cleanly inside the white badge without stretching
+                        const pad = 10;
+                        const innerW = badgeW - pad * 2;
+                        const innerH = badgeH - pad * 2;
+                        const imgRatio = letsSmileLogoImg.naturalWidth / letsSmileLogoImg.naturalHeight;
+                        const boxRatio = innerW / innerH;
+                        let drawW, drawH;
+                        if (imgRatio > boxRatio) {
+                            drawW = innerW;
+                            drawH = innerW / imgRatio;
+                        } else {
+                            drawH = innerH;
+                            drawW = innerH * imgRatio;
+                        }
+                        const drawX = badgeX + (badgeW - drawW) / 2;
+                        const drawY = badgeY + (badgeH - drawH) / 2;
+                        ctx.drawImage(letsSmileLogoImg, drawX, drawY, drawW, drawH);
+                    } else {
+                        // Fallback vector Let's Smile pill if image.jpeg is not available
+                        drawRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, 24);
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+                        ctx.fill();
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+                        ctx.lineWidth = 2.5;
+                        ctx.stroke();
+
+                        ctx.beginPath();
+                        ctx.arc(badgeX + badgeW / 2, badgeY + 25, 6, 0, Math.PI * 2);
+                        ctx.fillStyle = '#C9FA49';
+                        ctx.fill();
+
+                        ctx.beginPath();
+                        ctx.arc(badgeX + badgeW / 2, badgeY + 27, 18, 0.2 * Math.PI, 0.8 * Math.PI);
+                        ctx.strokeStyle = '#38BDF8';
+                        ctx.lineWidth = 4;
+                        ctx.lineCap = 'round';
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.font = '700 23px "Inter", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText("Let's Smile", badgeX + badgeW / 2, badgeY + 66);
+                        ctx.textAlign = 'left';
+                    }
+                    ctx.restore();
+
+                    // --- 5. SMILE CARNIVAL Poster Hero Typography ---
+                    ctx.save();
+                    ctx.fillStyle = '#C9FA49';
+                    ctx.font = '900 132px "Outfit", "Inter", sans-serif';
+                    ctx.fillText('CARNIVAL', 74, 286);
+
+                    // Overlapping "SMILE" Blue Pill on top-left of CARNIVAL
+                    ctx.save();
+                    ctx.translate(82, 200);
+                    ctx.rotate(-0.05);
+                    drawRoundedRect(ctx, 0, 0, 190, 56, 14);
+                    ctx.fillStyle = '#1442D3';
+                    ctx.fill();
+                    ctx.strokeStyle = '#C9FA49';
+                    ctx.lineWidth = 4;
+                    ctx.stroke();
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = '900 34px "Outfit", "Inter", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('SMILE', 95, 40);
+                    ctx.restore();
+
+                    // Official Entry Pass Ribbon Pill
+                    drawRoundedRect(ctx, W - 360, 186, 284, 48, 24);
+                    ctx.fillStyle = 'rgba(201, 250, 73, 0.18)';
+                    ctx.fill();
+                    ctx.strokeStyle = '#C9FA49';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    ctx.fillStyle = '#C9FA49';
+                    ctx.font = '800 21px "Inter", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('OFFICIAL ENTRY PASS', W - 218, 217);
+                    ctx.textAlign = 'left';
+
+                    // Triple Wavy Lines (Poster Signature)
+                    drawWaveLine(ctx, 76, 326, 260, 6, 9, '#3B82F6', 6);
+                    drawWaveLine(ctx, 356, 326, 260, 6, 9, '#FFFFFF', 6);
+                    drawWaveLine(ctx, 636, 326, 260, 6, 9, '#C9FA49', 6);
+                    ctx.restore();
+
+                    // --- 6. Central Attendee Photo Card ---
+                    const photoCenterX = W / 2;
+                    const photoCenterY = 580;
+                    const photoRadius = 195;
+
+                    // Outer lime halo ring
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(photoCenterX, photoCenterY, photoRadius + 16, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(201, 250, 73, 0.2)';
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(photoCenterX, photoCenterY, photoRadius + 7, 0, Math.PI * 2);
+                    ctx.strokeStyle = '#C9FA49';
+                    ctx.lineWidth = 10;
+                    ctx.stroke();
+                    ctx.restore();
+
+                    // Helper to finish drawing text, details & QR after photo (sync or async)
+                    const drawLowerPassContent = () => {
+                        // Category Pill overlapping bottom of photo
+                        ctx.save();
+                        const catText = (passData.category || 'Delegate').toUpperCase();
+                        drawRoundedRect(ctx, photoCenterX - 130, photoCenterY + photoRadius - 22, 260, 48, 24);
+                        ctx.fillStyle = '#C9FA49';
+                        ctx.fill();
+                        ctx.fillStyle = '#0A248A';
+                        ctx.font = '800 22px "Inter", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(catText, photoCenterX, photoCenterY + photoRadius + 10);
+
+                        // Attendee Name
+                        const displayName = (passData.name || 'Your Name Here').trim();
+                        ctx.fillStyle = '#FFFFFF';
+                        // Auto-scale font size for long names
+                        const nameFontSize = displayName.length > 22 ? 46 : displayName.length > 16 ? 56 : 64;
+                        ctx.font = `900 ${nameFontSize}px "Outfit", "Inter", sans-serif`;
+                        ctx.fillText(displayName, photoCenterX, 862, W - 140);
+
+                        // Unit & Sector Line
+                        ctx.fillStyle = '#C9FA49';
+                        ctx.font = '700 28px "Inter", "Noto Sans Malayalam", sans-serif';
+                        const unitPart = (passData.unit || '').trim();
+                        const sectorPart = (passData.sector || '').trim();
+                        const locationLine = unitPart && sectorPart
+                            ? `${unitPart} Unit · ${sectorPart} Sector`
+                            : (unitPart || sectorPart || 'Nilambur Division');
+                        ctx.fillText(locationLine, photoCenterX, 908, W - 150);
+
+                        // Madrasa Name Line
+                        const madrasaLine = (passData.madrasa || '').trim();
+                        if (madrasaLine) {
+                            ctx.fillStyle = '#E0E7FF';
+                            ctx.font = '600 24px "Inter", "Noto Sans Malayalam", sans-serif';
+                            ctx.fillText(madrasaLine, photoCenterX, 946, W - 160);
+                        }
+
+                        // Pass ID
+                        ctx.fillStyle = '#BFDBFE';
+                        ctx.font = '700 22px monospace';
+                        ctx.fillText(`PASS ID: ${passData.id}`, photoCenterX, 984);
+                        ctx.textAlign = 'left';
+                        ctx.restore();
+
+                        // --- 7. Bottom Event Details + QR Code Card ---
+                        ctx.save();
+                        const boxX = 72;
+                        const boxY = 1018;
+                        const boxW = W - 144;
+                        const boxH = 335;
+
+                        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 32);
+                        ctx.fillStyle = 'rgba(7, 24, 94, 0.72)';
+                        ctx.fill();
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+                        ctx.lineWidth = 2.5;
+                        ctx.stroke();
+
+                        // Left side of Details Box: Date, Time, Venue
+                        // Date Badge "26 ശനി"
+                        drawRoundedRect(ctx, boxX + 34, boxY + 34, 94, 72, 18);
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fill();
+                        ctx.fillStyle = '#0A248A';
+                        ctx.font = '900 46px "Outfit", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('26', boxX + 81, boxY + 86);
+
+                        drawRoundedRect(ctx, boxX + 140, boxY + 34, 118, 72, 18);
+                        ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+                        ctx.lineWidth = 2.5;
+                        ctx.stroke();
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.font = '700 34px "Noto Sans Malayalam", sans-serif';
+                        ctx.fillText('ശനി', boxX + 199, boxY + 82);
+                        ctx.textAlign = 'left';
+
+                        // Month & Time
+                        ctx.fillStyle = '#C9FA49';
+                        ctx.font = '700 28px "Noto Sans Malayalam", "Inter", sans-serif';
+                        ctx.fillText('2026 ഡിസംബർ · 1:30 PM', boxX + 34, boxY + 154);
+
+                        // Venue
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.font = '800 44px "Noto Sans Malayalam", "Inter", sans-serif';
+                        ctx.fillText('അകമ്പാടം', boxX + 34, boxY + 216);
+
+                        ctx.fillStyle = '#BFDBFE';
+                        ctx.font = '600 24px "Inter", sans-serif';
+                        ctx.fillText('Akampadam · Nilambur', boxX + 34, boxY + 254);
+
+                        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+                        ctx.font = '600 21px "Inter", sans-serif';
+                        ctx.fillText('Students Centre Nilambur', boxX + 34, boxY + 294);
+
+                        // Right side of Details Box: Crisp Website & Pass QR Code
+                        const qrBoxSize = 236;
+                        const qrX = boxX + boxW - qrBoxSize - 34;
+                        const qrY = boxY + 32;
+
+                        drawRoundedRect(ctx, qrX, qrY, qrBoxSize, qrBoxSize, 22);
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fill();
+
+                        // Generate QR Code via QRious (zero CORS risk)
+                        const qrTargetUrl = buildShareUrl(passData.id);
+                        if (typeof QRious !== 'undefined') {
+                            const qr = new QRious({
+                                value: qrTargetUrl,
+                                size: 204,
+                                level: 'M',
+                                foreground: '#0A248A',
+                                background: '#FFFFFF'
+                            });
+                            ctx.drawImage(qr.canvas, qrX + 16, qrY + 16, 204, 204);
+                        } else {
+                            // Fallback label if offline
+                            ctx.fillStyle = '#0A248A';
+                            ctx.font = '700 22px monospace';
+                            ctx.textAlign = 'center';
+                            ctx.fillText(passData.id, qrX + qrBoxSize / 2, qrY + qrBoxSize / 2);
+                        }
+
+                        ctx.fillStyle = '#C9FA49';
+                        ctx.font = '800 18px "Inter", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('SCAN TO REGISTER', qrX + qrBoxSize / 2, qrY + qrBoxSize + 32);
+                        ctx.textAlign = 'left';
+                        ctx.restore();
+
+                        // --- 8. Footer Strip ---
+                        ctx.save();
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(72, 1392);
+                        ctx.lineTo(W - 72, 1392);
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.font = '900 32px "Outfit", "Inter", sans-serif';
+                        ctx.fillText('SSF NILAMBUR DIVISION', 74, 1446);
+
+                        ctx.fillStyle = '#C9FA49';
+                        ctx.font = '700 24px "Inter", sans-serif';
+                        ctx.textAlign = 'right';
+                        ctx.fillText('www.ssfnbrdivision.com', W - 74, 1444);
+                        ctx.textAlign = 'left';
+                        ctx.restore();
+                    };
+
+                    // Draw Photo or Styled Monogram Avatar
+                    if (passData.photoDataUrl) {
+                        const userImg = new Image();
+                        userImg.onload = function () {
+                            drawImageCoverCircle(ctx, userImg, photoCenterX, photoCenterY, photoRadius);
+                            drawLowerPassContent();
+                        };
+                        userImg.onerror = function () {
+                            drawMonogramAvatar(ctx, passData.name, photoCenterX, photoCenterY, photoRadius);
+                            drawLowerPassContent();
+                        };
+                        userImg.src = passData.photoDataUrl;
+                    } else {
+                        drawMonogramAvatar(ctx, passData.name, photoCenterX, photoCenterY, photoRadius);
+                        drawLowerPassContent();
+                    }
+                } catch (err) {
+                    console.error('Error rendering pass canvas:', err);
+                }
+            }
+
+            function drawMonogramAvatar(context, name, cx, cy, radius) {
+                context.save();
+                context.beginPath();
+                context.arc(cx, cy, radius, 0, Math.PI * 2);
+                const avGrad = context.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+                avGrad.addColorStop(0, '#1E54F5');
+                avGrad.addColorStop(1, '#09217C');
+                context.fillStyle = avGrad;
+                context.fill();
+
+                const initials = (name || 'SC')
+                    .trim()
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map((w) => w[0] || '')
+                    .join('')
+                    .toUpperCase() || 'SC';
+
+                context.fillStyle = '#C9FA49';
+                context.font = '900 120px "Outfit", "Inter", sans-serif';
+                context.textAlign = 'center';
+                context.textBaseline = 'middle';
+                context.fillText(initials, cx, cy + 6);
+                context.restore();
+            }
+
+            // =========================================================================
+            // 8B. LIVE LEADERBOARDS RENDERER (Sector, Unit, Madrasa)
+            // =========================================================================
+            function normalizeLabel(str) {
+                return (str || '').trim().replace(/\s+/g, ' ');
+            }
+
+            function renderLeaderboardList(containerId, countsMap, highlightName) {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+
+                const entries = Object.entries(countsMap)
+                    .filter(([name]) => name && name.length > 0)
+                    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+                    .slice(0, 5);
+
+                const maxCount = entries.length ? entries[0][1] : 1;
+                container.innerHTML = '';
+
+                if (entries.length === 0) {
+                    container.innerHTML = '<p class="text-xs text-blue-200 text-center py-6">No registrations yet. Be the first!</p>';
+                    return;
+                }
+
+                const normalizedHighlight = normalizeLabel(highlightName).toLowerCase();
+
+                entries.forEach(([label, count], idx) => {
+                    const rank = idx + 1;
+                    const pct = Math.max(12, Math.round((count / maxCount) * 100));
+                    const isHighlighted = normalizedHighlight && label.toLowerCase() === normalizedHighlight;
+
+                    const rankBadgeClass = rank === 1
+                        ? 'bg-carnivalLime text-carnivalDark'
+                        : rank === 2
+                            ? 'bg-white text-carnivalDark'
+                            : rank === 3
+                                ? 'bg-amber-300 text-carnivalDark'
+                                : 'bg-white/15 text-blue-100';
+
+                    const row = document.createElement('div');
+                    row.className = `p-3 rounded-2xl border transition ${isHighlighted ? 'bg-carnivalLime/15 border-carnivalLime/60' : 'bg-[#09217C]/55 border-white/10'}`;
+
+                    const topRow = document.createElement('div');
+                    topRow.className = 'flex items-center justify-between gap-2 mb-2';
+
+                    const leftGroup = document.createElement('div');
+                    leftGroup.className = 'flex items-center gap-2.5 min-w-0';
+
+                    const badge = document.createElement('span');
+                    badge.className = `w-6 h-6 rounded-lg text-xs font-display font-black flex items-center justify-center shrink-0 ${rankBadgeClass}`;
+                    badge.textContent = String(rank);
+
+                    const nameEl = document.createElement('span');
+                    nameEl.className = 'text-xs sm:text-sm font-bold text-white truncate';
+                    nameEl.textContent = label;
+
+                    leftGroup.appendChild(badge);
+                    leftGroup.appendChild(nameEl);
+
+                    const countEl = document.createElement('span');
+                    countEl.className = 'text-xs font-extrabold text-carnivalLime shrink-0';
+                    countEl.textContent = `${count} ${count === 1 ? 'Pass' : 'Passes'}`;
+
+                    topRow.appendChild(leftGroup);
+                    topRow.appendChild(countEl);
+
+                    const barTrack = document.createElement('div');
+                    barTrack.className = 'w-full h-1.5 rounded-full bg-white/10 overflow-hidden';
+
+                    const barFill = document.createElement('div');
+                    barFill.className = `h-full rounded-full transition-all duration-500 ${rank === 1 ? 'bg-carnivalLime' : 'bg-blue-400'}`;
+                    barFill.style.width = `${pct}%`;
+
+                    barTrack.appendChild(barFill);
+                    row.appendChild(topRow);
+                    row.appendChild(barTrack);
+                    container.appendChild(row);
+                });
+            }
+
+            function renderLeaderboards(highlightPass = null) {
+                const sectorCounts = { ...SEED_LEADERBOARD.sectors };
+                const unitCounts = { ...SEED_LEADERBOARD.units };
+                const madrasaCounts = { ...SEED_LEADERBOARD.madrasas };
+
+                // Helper for case-insensitive merging so "eranhimangad" merges with "Eranhimangad"
+                const addCount = (map, rawLabel) => {
+                    const clean = normalizeLabel(rawLabel);
+                    if (!clean) return;
+                    const existingKey = Object.keys(map).find((k) => k.toLowerCase() === clean.toLowerCase());
+                    const key = existingKey || clean;
+                    map[key] = (map[key] || 0) + 1;
+                };
+
+                const savedPasses = Object.values(getSavedPasses());
+                savedPasses.forEach((p) => {
+                    addCount(sectorCounts, p.sector);
+                    addCount(unitCounts, p.unit);
+                    addCount(madrasaCounts, p.madrasa);
+                });
+
+                const seedTotal = Object.values(SEED_LEADERBOARD.sectors).reduce((sum, n) => sum + n, 0);
+                const totalEl = document.getElementById('lb-total-count');
+                if (totalEl) {
+                    totalEl.textContent = String(seedTotal + savedPasses.length);
+                }
+
+                renderLeaderboardList('lb-list-sector', sectorCounts, highlightPass ? highlightPass.sector : '');
+                renderLeaderboardList('lb-list-unit', unitCounts, highlightPass ? highlightPass.unit : '');
+                renderLeaderboardList('lb-list-madrasa', madrasaCounts, highlightPass ? highlightPass.madrasa : '');
+            }
+
+            // Mobile leaderboard tab switcher
+            document.querySelectorAll('.lb-tab-btn').forEach((btn) => {
+                btn.addEventListener('click', function () {
+                    const tab = this.getAttribute('data-lb-tab');
+                    document.querySelectorAll('.lb-tab-btn').forEach((b) => {
+                        b.className = 'lb-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-blue-100 hover:bg-white/20 shrink-0 transition';
+                    });
+                    this.className = 'lb-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-carnivalLime text-carnivalDark shrink-0 transition';
+
+                    const cards = {
+                        sector: document.getElementById('lb-card-sector'),
+                        unit: document.getElementById('lb-card-unit'),
+                        madrasa: document.getElementById('lb-card-madrasa')
+                    };
+
+                    Object.entries(cards).forEach(([key, card]) => {
+                        if (!card) return;
+                        if (tab === 'all' || tab === key) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden', 'lg:flex');
+                        }
+                    });
+                });
+            });
+
+            // =========================================================================
+            // 9. REGISTRATION FORM SUBMISSION
+            // =========================================================================
+            function activatePassInUI(passObj, scrollToStudio = false) {
+                activePass = { ...passObj, isSample: false };
+
+                studioBadge.textContent = 'Official Pass Ready';
+                studioTitle.textContent = `${passObj.name}'s Pass`;
+                passIdPill.textContent = passObj.id;
+
+                myRefCodeEl.textContent = passObj.id;
+                myRefCountEl.textContent = String(getReferralCount(passObj.id));
+                refLinkInput.value = buildShareUrl(passObj.id);
+
+                renderPassCanvas(activePass);
+
+                if (scrollToStudio) {
+                    const studioEl = document.getElementById('pass-studio');
+                    if (studioEl) {
+                        studioEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                formError.classList.add('hidden');
+
+                const name = fullNameInput.value.trim();
+                const mobile = mobileInput.value.replace(/\D/g, '').trim();
+                const sector = sectorSelect.value.trim();
+                const unit = unitInput.value.trim();
+                const madrasa = madrasaInput.value.trim();
+                const category = categoryInput.value;
+                const referredBy = referredByInput.value.trim().toUpperCase();
+
+                if (name.length < 2) {
+                    formError.textContent = 'Please enter your full name.';
+                    formError.classList.remove('hidden');
+                    fullNameInput.focus();
+                    return;
+                }
+
+                if (!/^\d{10}$/.test(mobile)) {
+                    formError.textContent = 'Please enter a valid 10-digit mobile / WhatsApp number.';
+                    formError.classList.remove('hidden');
+                    mobileInput.focus();
+                    return;
+                }
+
+                if (!sector) {
+                    formError.textContent = 'Please select your Sector.';
+                    formError.classList.remove('hidden');
+                    sectorSelect.focus();
+                    return;
+                }
+
+                if (unit.length < 2) {
+                    formError.textContent = 'Please enter your Unit name.';
+                    formError.classList.remove('hidden');
+                    unitInput.focus();
+                    return;
+                }
+
+                if (madrasa.length < 2) {
+                    formError.textContent = 'Please enter your Madrasa name.';
+                    formError.classList.remove('hidden');
+                    madrasaInput.focus();
+                    return;
+                }
+
+                // Reuse existing Pass ID if same mobile number updates details, else generate new
+                const existing = getSavedPasses()[mobile];
+                const passId = existing ? existing.id : `SC26-${Math.floor(1000 + Math.random() * 9000)}`;
+
+                const newPass = {
+                    id: passId,
+                    name,
+                    mobile,
+                    sector,
+                    unit,
+                    madrasa,
+                    category,
+                    referredBy,
+                    photoDataUrl: uploadedPhotoDataUrl || (existing ? existing.photoDataUrl : null),
+                    createdAt: new Date().toISOString()
+                };
+
+                // Track referral if newly registered with someone else's code
+                if (!existing && referredBy && referredBy !== passId) {
+                    incrementReferralCount(referredBy);
+                }
+
+                savePassToStorage(newPass);
+                activatePassInUI(newPass, true);
+                renderLeaderboards(newPass);
+                showToast('Pass generated & leaderboards updated! Download and share it.');
+            });
+
+            // =========================================================================
+            // 10. DOWNLOAD, SHARE, COPY REFERRAL & FIND MY PASS HANDLERS
+            // =========================================================================
+            document.getElementById('btn-download-pass').addEventListener('click', function () {
+                try {
+                    const link = document.createElement('a');
+                    const safeName = (activePass.name || 'Pass').replace(/[^a-zA-Z0-9_-]+/g, '_');
+                    link.download = `Smile_Carnival_Pass_${safeName}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    showToast('Program Pass image downloaded!');
+                } catch (err) {
+                    console.error('Download error:', err);
+                    showToast('Could not download pass image.', 'error');
+                }
+            });
+
+            document.getElementById('btn-share-pass').addEventListener('click', async function () {
+                const shareUrl = buildShareUrl(activePass.id);
+                const shareText = `I'm joining Smile Carnival 2026 (SSF Nilambur Division) on Dec 26 at Akampadam! Get your instant photo pass here: ${shareUrl}`;
+
+                try {
+                    if (navigator.share && canvas.toBlob) {
+                        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+                        const file = blob ? new File([blob], 'Smile_Carnival_Pass.png', { type: 'image/png' }) : null;
+
+                        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+                            await navigator.share({
+                                title: 'Smile Carnival 2026 Pass',
+                                text: shareText,
+                                files: [file]
+                            });
+                            return;
+                        }
+                        await navigator.share({
+                            title: 'Smile Carnival 2026 Pass',
+                            text: shareText,
+                            url: shareUrl
+                        });
+                        return;
+                    }
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+
+                // WhatsApp fallback for browsers without Web Share API
+                window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
+            });
+
+            document.getElementById('btn-copy-ref').addEventListener('click', function () {
+                if (activePass.isSample) {
+                    showToast('Please register above first to unlock your referral link.', 'info');
+                    return;
+                }
+                refLinkInput.select();
+                refLinkInput.setSelectionRange(0, 99999);
+                try {
+                    document.execCommand('copy');
+                    showToast('Referral link copied! Share it with your friends.');
+                } catch (err) {
+                    showToast('Select and copy the link above.', 'info');
+                }
+            });
+
+            document.getElementById('btn-whatsapp-refer').addEventListener('click', function () {
+                const link = activePass.isSample ? buildShareUrl('') : buildShareUrl(activePass.id);
+                const msg = `Let's Smile! Join me at Smile Carnival 2026 by SSF Nilambur Division on Dec 26 (1:30 PM) at Akampadam. Register and get your instant Photo Pass here: ${link}`;
+                window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            });
+
+            document.getElementById('find-pass-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const lookupInput = document.getElementById('lookup-mobile');
+                const feedback = document.getElementById('lookup-feedback');
+                const mobile = lookupInput.value.replace(/\D/g, '').trim();
+
+                feedback.classList.remove('hidden', 'bg-red-500/20', 'text-red-100', 'bg-carnivalLime/20', 'text-carnivalLime');
+
+                if (!/^\d{10}$/.test(mobile)) {
+                    feedback.classList.add('bg-red-500/20', 'text-red-100');
+                    feedback.textContent = 'Please enter a valid 10-digit registered mobile number.';
+                    return;
+                }
+
+                const found = getSavedPasses()[mobile];
+                if (!found) {
+                    feedback.classList.add('bg-red-500/20', 'text-red-100');
+                    feedback.textContent = 'No pass found on this device for that number. Please register above.';
+                    return;
+                }
+
+                feedback.classList.add('bg-carnivalLime/20', 'text-carnivalLime');
+                feedback.textContent = `Pass found for ${found.name} (${found.id})! Loaded in the Pass Studio above.`;
+                activatePassInUI(found, true);
+                showToast(`Welcome back, ${found.name}!`);
+            });
+
+            // =========================================================================
+            // 11B. EVENT SCHEDULE POSTERS AUTO-LOADER (1.png, 2.png, 3.png, ...)
+            // =========================================================================
+            const POSTER_BASE_PATH = './'; // Change to './posters/' if you move PNGs into a subfolder
+            const MAX_SCHEDULE_POSTERS = 30;
+            let loadedPosters = [];
+            let currentLightboxIndex = 0;
+
+            const scheduleGrid = document.getElementById('schedule-posters-grid');
+            const scheduleCountPill = document.getElementById('schedule-count-pill');
+            const scheduleSetupHint = document.getElementById('schedule-setup-hint');
+            const lightboxModal = document.getElementById('poster-lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxDownload = document.getElementById('lightbox-download');
+            const lightboxPrev = document.getElementById('lightbox-prev');
+            const lightboxNext = document.getElementById('lightbox-next');
+
+            function probeImage(src) {
+                return new Promise((resolve) => {
+                    const img = new Image();
+                    img.onload = () => resolve(true);
+                    img.onerror = () => resolve(false);
+                    img.src = src;
+                });
+            }
+
+            function openLightbox(index) {
+                if (!loadedPosters.length) return;
+                currentLightboxIndex = (index + loadedPosters.length) % loadedPosters.length;
+                const item = loadedPosters[currentLightboxIndex];
+
+                lightboxImg.src = item.src;
+                lightboxCaption.textContent = `${item.title} (${currentLightboxIndex + 1} / ${loadedPosters.length})`;
+                lightboxDownload.href = item.src;
+                lightboxDownload.download = item.filename;
+
+                const showNav = loadedPosters.length > 1;
+                lightboxPrev.classList.toggle('hidden', !showNav);
+                lightboxNext.classList.toggle('hidden', !showNav);
+
+                lightboxModal.classList.remove('hidden');
+                lightboxModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightboxModal.classList.add('hidden');
+                lightboxModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            function renderPosterCards(posters, isPlaceholderMode = false) {
+                scheduleGrid.innerHTML = '';
+
+                posters.forEach((poster, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'group glass-panel rounded-3xl overflow-hidden shadow-card-glass border border-white/15 hover:border-carnivalLime/60 transition flex flex-col cursor-pointer';
+
+                    card.innerHTML = `
+                        <div class="relative aspect-[4/5] bg-[#09217C]/70 overflow-hidden">
+                            <img src="${poster.src}" alt="${poster.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#0A248A]/85 border border-white/20 text-[11px] font-mono font-bold text-carnivalLime">
+                                ${poster.filename}
+                            </span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#09217C]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end justify-between p-4">
+                                <span class="text-xs font-bold text-white">Tap to enlarge</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-carnivalLime text-carnivalDark text-[11px] font-extrabold">View</span>
+                            </div>
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-display font-extrabold text-sm sm:text-base text-white">${poster.title}</h3>
+                                <p class="text-[11px] text-blue-200">${isPlaceholderMode ? 'Upload ' + poster.filename + ' to replace' : 'Smile Carnival · Dec 26, 2026'}</p>
+                            </div>
+                            <span class="w-8 h-8 rounded-xl bg-white/10 group-hover:bg-carnivalLime group-hover:text-carnivalDark text-carnivalLime flex items-center justify-center transition shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"/></svg>
+                            </span>
+                        </div>
+                    `;
+
+                    card.addEventListener('click', () => openLightbox(idx));
+                    scheduleGrid.appendChild(card);
+                });
+            }
+
+            async function loadSchedulePosters() {
+                const found = [];
+                for (let i = 1; i <= MAX_SCHEDULE_POSTERS; i++) {
+                    const filename = `${i}.png`;
+                    const src = `${POSTER_BASE_PATH}${filename}`;
+                    const exists = await probeImage(src);
+                    if (exists) {
+                        found.push({
+                            src,
+                            filename,
+                            title: `Schedule Poster ${i}`
+                        });
+                    } else {
+                        // Stop sequential scan at the first missing numbered file
+                        break;
+                    }
+                }
+
+                if (found.length > 0) {
+                    loadedPosters = found;
+                    scheduleCountPill.textContent = `${found.length} ${found.length === 1 ? 'Poster' : 'Posters'} Available`;
+                    scheduleSetupHint.classList.add('hidden');
+                    renderPosterCards(loadedPosters, false);
+                } else {
+                    // Graceful fallback preview when running before 1.png, 2.png... are uploaded to GitHub
+                    loadedPosters = [1, 2, 3].map((num) => ({
+                        src: `https://placehold.co/800x1000/0A248A/C9FA49?text=Event+Schedule+${num}%0A(Upload+${num}.png)`,
+                        filename: `${num}.png`,
+                        title: `Schedule Poster ${num}`
+                    }));
+                    scheduleCountPill.textContent = 'Waiting for 1.png, 2.png...';
+                    scheduleSetupHint.classList.remove('hidden');
+                    renderPosterCards(loadedPosters, true);
+                }
+            }
+
+            // Lightbox Controls (Click, Keyboard & Touch Swipe)
+            document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+            lightboxPrev.addEventListener('click', () => openLightbox(currentLightboxIndex - 1));
+            lightboxNext.addEventListener('click', () => openLightbox(currentLightboxIndex + 1));
+
+            lightboxModal.addEventListener('click', (e) => {
+                if (e.target === lightboxModal) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (lightboxModal.classList.contains('hidden')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') openLightbox(currentLightboxIndex - 1);
+                if (e.key === 'ArrowRight') openLightbox(currentLightboxIndex + 1);
+            });
+
+            let touchStartX = 0;
+            lightboxModal.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            lightboxModal.addEventListener('touchend', (e) => {
+                const diffX = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diffX) > 45 && loadedPosters.length > 1) {
+                    openLightbox(diffX > 0 ? currentLightboxIndex - 1 : currentLightboxIndex + 1);
+                }
+            }, { passive: true });
+
+            // =========================================================================
+            // 12. INITIALIZATION ON LOAD
+            // =========================================================================
+            window.addEventListener('load', function () {
+                checkUrlReferral();
+                updateCountdown();
+                renderLeaderboards();
+                loadSchedulePosters();
+                preloadLetsSmileLogo();
+                setInterval(updateCountdown, 1000);
+
+                // Ensure Google Fonts are loaded before drawing initial preview pass
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(() => renderPassCanvas(activePass));
+                } else {
+                    renderPassCanvas(activePass);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
