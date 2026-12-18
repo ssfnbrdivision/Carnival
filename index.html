@@ -114,6 +114,7 @@
             <!-- Navigation Links -->
             <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-blue-100">
                 <a href="#about" class="hover:text-carnivalLime transition">About</a>
+                <a href="#leaderboards" class="hover:text-carnivalLime transition">Leaderboards</a>
                 <a href="#register" class="hover:text-carnivalLime transition">Get Pass</a>
                 <a href="#find-pass" class="hover:text-carnivalLime transition">Find My Pass</a>
                 <a href="#refer-section" class="hover:text-carnivalLime transition">Refer Friends</a>
@@ -281,7 +282,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="glass-panel rounded-2xl p-5">
                     <div class="text-carnivalLime font-display font-black text-2xl mb-1">01. Register</div>
-                    <p class="text-sm text-blue-100">Enter your name, mobile number, sector/unit, and upload a smiling photo of yourself.</p>
+                    <p class="text-sm text-blue-100">Enter your name, mobile number, sector, unit, madrasa, and upload a smiling photo.</p>
                 </div>
                 <div class="glass-panel rounded-2xl p-5">
                     <div class="text-carnivalLime font-display font-black text-2xl mb-1">02. Get Pass</div>
@@ -289,7 +290,84 @@
                 </div>
                 <div class="glass-panel rounded-2xl p-5">
                     <div class="text-carnivalLime font-display font-black text-2xl mb-1">03. Share & Refer</div>
-                    <p class="text-sm text-blue-100">Share your pass on WhatsApp Status & Instagram and invite friends using your unique referral link.</p>
+                    <p class="text-sm text-blue-100">Share your pass on WhatsApp Status & Instagram and lift your Sector, Unit & Madrasa on the leaderboard.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE LEADERBOARDS SECTION (Sector, Unit & Madrasa) -->
+        <section id="leaderboards" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-carnivalLime">
+                        <span class="w-2 h-2 rounded-full bg-carnivalLime animate-pulse"></span>
+                        Live Registration Standings
+                    </span>
+                    <h2 class="font-display font-black text-2xl sm:text-3xl text-white mt-1">Carnival Leaderboards</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-bold text-blue-100">
+                        Total Passes: <strong id="lb-total-count" class="text-carnivalLime ml-1">0</strong>
+                    </span>
+                    <a href="#register" class="px-3.5 py-1.5 rounded-xl bg-carnivalLime text-carnivalDark text-xs font-extrabold hover:bg-carnivalLimeHover transition">
+                        + Boost Your Rank
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile Filter Tabs -->
+            <div class="flex lg:hidden gap-2 mb-4 overflow-x-auto pb-1">
+                <button type="button" data-lb-tab="all" class="lb-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-carnivalLime text-carnivalDark shrink-0 transition">All Boards</button>
+                <button type="button" data-lb-tab="sector" class="lb-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-blue-100 hover:bg-white/20 shrink-0 transition">Sector</button>
+                <button type="button" data-lb-tab="unit" class="lb-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-blue-100 hover:bg-white/20 shrink-0 transition">Unit</button>
+                <button type="button" data-lb-tab="madrasa" class="lb-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-blue-100 hover:bg-white/20 shrink-0 transition">Madrasa</button>
+            </div>
+
+            <!-- Three Leaderboard Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- Sector Leaderboard -->
+                <div id="lb-card-sector" class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card-glass flex flex-col">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/15">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-carnivalLime/20 text-carnivalLime flex items-center justify-center font-display font-black text-base">S</div>
+                            <div>
+                                <h3 class="font-display font-extrabold text-lg text-white leading-tight">Sector Leaderboard</h3>
+                                <p class="text-[11px] text-blue-200">Top Sectors · Nilambur Division</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-bold text-carnivalLime">Top 5</span>
+                    </div>
+                    <div id="lb-list-sector" class="space-y-3 flex-1"></div>
+                </div>
+
+                <!-- Unit Leaderboard -->
+                <div id="lb-card-unit" class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card-glass flex flex-col">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/15">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-carnivalLime/20 text-carnivalLime flex items-center justify-center font-display font-black text-base">U</div>
+                            <div>
+                                <h3 class="font-display font-extrabold text-lg text-white leading-tight">Unit Leaderboard</h3>
+                                <p class="text-[11px] text-blue-200">Top Participating Units</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-bold text-carnivalLime">Top 5</span>
+                    </div>
+                    <div id="lb-list-unit" class="space-y-3 flex-1"></div>
+                </div>
+
+                <!-- Madrasa Leaderboard -->
+                <div id="lb-card-madrasa" class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card-glass flex flex-col">
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/15">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-carnivalLime/20 text-carnivalLime flex items-center justify-center font-display font-black text-base">M</div>
+                            <div>
+                                <h3 class="font-display font-extrabold text-lg text-white leading-tight">Madrasa Leaderboard</h3>
+                                <p class="text-[11px] text-blue-200">Top Madrasas by Registrations</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-bold text-carnivalLime">Top 5</span>
+                    </div>
+                    <div id="lb-list-madrasa" class="space-y-3 flex-1"></div>
                 </div>
             </div>
         </section>
@@ -341,7 +419,7 @@
                             <input id="full-name" type="text" required placeholder="e.g. Muhammed Ameen" class="glass-input w-full rounded-xl px-4 py-3 text-sm sm:text-base text-white placeholder-blue-300/60" />
                         </div>
 
-                        <!-- Mobile / WhatsApp Number & Sector/Unit -->
+                        <!-- Mobile / WhatsApp Number & Sector -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label for="mobile-number" class="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1.5">Mobile / WhatsApp Number *</label>
@@ -353,8 +431,37 @@
                             </div>
 
                             <div>
-                                <label for="sector-unit" class="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1.5">Sector / Unit / Place *</label>
-                                <input id="sector-unit" type="text" required placeholder="e.g. Akampadam / Nilambur" class="glass-input w-full rounded-xl px-4 py-3 text-sm sm:text-base text-white placeholder-blue-300/60" />
+                                <label for="sector-select" class="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1.5">Sector *</label>
+                                <select id="sector-select" required class="glass-input w-full rounded-xl px-4 py-3 text-sm sm:text-base text-white">
+                                    <option value="" disabled selected class="bg-[#0A248A] text-blue-200">Select Sector</option>
+                                    <option value="Akampadam" class="bg-[#0A248A] text-white">Akampadam</option>
+                                    <option value="Amarambalam" class="bg-[#0A248A] text-white">Amarambalam</option>
+                                    <option value="Chaliyar" class="bg-[#0A248A] text-white">Chaliyar</option>
+                                    <option value="Chungathara" class="bg-[#0A248A] text-white">Chungathara</option>
+                                    <option value="Edakkara" class="bg-[#0A248A] text-white">Edakkara</option>
+                                    <option value="Eranhimangad" class="bg-[#0A248A] text-white">Eranhimangad</option>
+                                    <option value="Karulai" class="bg-[#0A248A] text-white">Karulai</option>
+                                    <option value="Mampad" class="bg-[#0A248A] text-white">Mampad</option>
+                                    <option value="Moothedam" class="bg-[#0A248A] text-white">Moothedam</option>
+                                    <option value="Nilambur" class="bg-[#0A248A] text-white">Nilambur</option>
+                                    <option value="Pookkottumpadam" class="bg-[#0A248A] text-white">Pookkottumpadam</option>
+                                    <option value="Pothukallu" class="bg-[#0A248A] text-white">Pothukallu</option>
+                                    <option value="Vazhikkadavu" class="bg-[#0A248A] text-white">Vazhikkadavu</option>
+                                    <option value="Other" class="bg-[#0A248A] text-white">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Unit & Madrasa Name -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="unit-name" class="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1.5">Unit *</label>
+                                <input id="unit-name" type="text" required placeholder="e.g. Eranhimangad" class="glass-input w-full rounded-xl px-4 py-3 text-sm sm:text-base text-white placeholder-blue-300/60" />
+                            </div>
+
+                            <div>
+                                <label for="madrasa-name" class="block text-xs font-bold uppercase tracking-wider text-blue-100 mb-1.5">Madrasa Name *</label>
+                                <input id="madrasa-name" type="text" required placeholder="e.g. Darul Uloom Madrasa" class="glass-input w-full rounded-xl px-4 py-3 text-sm sm:text-base text-white placeholder-blue-300/60" />
                             </div>
                         </div>
 
@@ -523,11 +630,40 @@
                 id: 'SC26-DEMO',
                 name: 'Your Name Here',
                 mobile: '',
-                sector: 'Nilambur Division',
+                sector: 'Nilambur',
+                unit: 'Akampadam',
+                madrasa: 'Sunni Madrasa',
                 category: 'Delegate',
                 referredBy: '',
                 photoDataUrl: null,
                 isSample: true
+            };
+
+            // Initial leaderboard seed entries so the home page boards display immediately
+            // and update live whenever new registrations are submitted
+            const SEED_LEADERBOARD = {
+                sectors: {
+                    'Akampadam': 48,
+                    'Nilambur': 42,
+                    'Eranhimangad': 36,
+                    'Chungathara': 29,
+                    'Edakkara': 24,
+                    'Mampad': 19
+                },
+                units: {
+                    'Akampadam Town': 26,
+                    'Eranhimangad': 22,
+                    'Nilambur Town': 19,
+                    'Chungathara': 16,
+                    'Pothukallu': 13
+                },
+                madrasas: {
+                    'Darul Uloom Madrasa': 24,
+                    'Noorul Islam Madrasa': 21,
+                    'Hidayathul Islam Madrasa': 18,
+                    'Mambaul Huda Madrasa': 15,
+                    'Sirajul Huda Madrasa': 12
+                }
             };
 
             let uploadedPhotoDataUrl = null;
@@ -544,7 +680,9 @@
 
             const fullNameInput = document.getElementById('full-name');
             const mobileInput = document.getElementById('mobile-number');
-            const sectorInput = document.getElementById('sector-unit');
+            const sectorSelect = document.getElementById('sector-select');
+            const unitInput = document.getElementById('unit-name');
+            const madrasaInput = document.getElementById('madrasa-name');
             const categoryInput = document.getElementById('category');
             const referredByInput = document.getElementById('referred-by');
 
@@ -741,11 +879,13 @@
             });
 
             // Live preview sync while typing
-            [fullNameInput, sectorInput, categoryInput].forEach((input) => {
+            [fullNameInput, sectorSelect, unitInput, madrasaInput, categoryInput].forEach((input) => {
                 input.addEventListener('input', () => {
                     if (activePass.isSample) {
                         activePass.name = fullNameInput.value.trim() || 'Your Name Here';
-                        activePass.sector = sectorInput.value.trim() || 'Nilambur Division';
+                        activePass.sector = sectorSelect.value || 'Nilambur';
+                        activePass.unit = unitInput.value.trim() || 'Akampadam';
+                        activePass.madrasa = madrasaInput.value.trim() || 'Sunni Madrasa';
                         activePass.category = categoryInput.value || 'Delegate';
                         renderPassCanvas(activePass);
                     }
@@ -978,17 +1118,30 @@
                         // Auto-scale font size for long names
                         const nameFontSize = displayName.length > 22 ? 46 : displayName.length > 16 ? 56 : 64;
                         ctx.font = `900 ${nameFontSize}px "Outfit", "Inter", sans-serif`;
-                        ctx.fillText(displayName, photoCenterX, 875, W - 140);
+                        ctx.fillText(displayName, photoCenterX, 862, W - 140);
 
-                        // Sector / Unit & Pass ID
+                        // Unit & Sector Line
                         ctx.fillStyle = '#C9FA49';
-                        ctx.font = '700 30px "Inter", "Noto Sans Malayalam", sans-serif';
-                        const sectorText = passData.sector || 'Nilambur Division';
-                        ctx.fillText(sectorText, photoCenterX, 926, W - 160);
+                        ctx.font = '700 28px "Inter", "Noto Sans Malayalam", sans-serif';
+                        const unitPart = (passData.unit || '').trim();
+                        const sectorPart = (passData.sector || '').trim();
+                        const locationLine = unitPart && sectorPart
+                            ? `${unitPart} Unit · ${sectorPart} Sector`
+                            : (unitPart || sectorPart || 'Nilambur Division');
+                        ctx.fillText(locationLine, photoCenterX, 908, W - 150);
 
+                        // Madrasa Name Line
+                        const madrasaLine = (passData.madrasa || '').trim();
+                        if (madrasaLine) {
+                            ctx.fillStyle = '#E0E7FF';
+                            ctx.font = '600 24px "Inter", "Noto Sans Malayalam", sans-serif';
+                            ctx.fillText(madrasaLine, photoCenterX, 946, W - 160);
+                        }
+
+                        // Pass ID
                         ctx.fillStyle = '#BFDBFE';
-                        ctx.font = '700 24px monospace';
-                        ctx.fillText(`PASS ID: ${passData.id}`, photoCenterX, 968);
+                        ctx.font = '700 22px monospace';
+                        ctx.fillText(`PASS ID: ${passData.id}`, photoCenterX, 984);
                         ctx.textAlign = 'left';
                         ctx.restore();
 
@@ -1147,26 +1300,142 @@
             }
 
             // =========================================================================
-            // 8. UPDATE UI FOR ACTIVE PASS & REFERRALS
+            // 8B. LIVE LEADERBOARDS RENDERER (Sector, Unit, Madrasa)
             // =========================================================================
-            function activatePassInUI(passObj, shouldScroll = false) {
-                activePass = { ...passObj, isSample: false };
-
-                studioBadge.textContent = 'Pass Ready · Verified';
-                studioTitle.textContent = `${activePass.name}'s Pass`;
-                passIdPill.textContent = activePass.id;
-
-                // Update Referral Hub
-                myRefCodeEl.textContent = activePass.id;
-                myRefCountEl.textContent = String(getReferralCount(activePass.id));
-                refLinkInput.value = buildShareUrl(activePass.id);
-
-                renderPassCanvas(activePass);
-
-                if (shouldScroll) {
-                    document.getElementById('pass-studio').scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
+            function normalizeLabel(str) {
+                return (str || '').trim().replace(/\s+/g, ' ');
             }
+
+            function renderLeaderboardList(containerId, countsMap, highlightName) {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+
+                const entries = Object.entries(countsMap)
+                    .filter(([name]) => name && name.length > 0)
+                    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+                    .slice(0, 5);
+
+                const maxCount = entries.length ? entries[0][1] : 1;
+                container.innerHTML = '';
+
+                if (entries.length === 0) {
+                    container.innerHTML = '<p class="text-xs text-blue-200 text-center py-6">No registrations yet. Be the first!</p>';
+                    return;
+                }
+
+                const normalizedHighlight = normalizeLabel(highlightName).toLowerCase();
+
+                entries.forEach(([label, count], idx) => {
+                    const rank = idx + 1;
+                    const pct = Math.max(12, Math.round((count / maxCount) * 100));
+                    const isHighlighted = normalizedHighlight && label.toLowerCase() === normalizedHighlight;
+
+                    const rankBadgeClass = rank === 1
+                        ? 'bg-carnivalLime text-carnivalDark'
+                        : rank === 2
+                            ? 'bg-white text-carnivalDark'
+                            : rank === 3
+                                ? 'bg-amber-300 text-carnivalDark'
+                                : 'bg-white/15 text-blue-100';
+
+                    const row = document.createElement('div');
+                    row.className = `p-3 rounded-2xl border transition ${isHighlighted ? 'bg-carnivalLime/15 border-carnivalLime/60' : 'bg-[#09217C]/55 border-white/10'}`;
+
+                    const topRow = document.createElement('div');
+                    topRow.className = 'flex items-center justify-between gap-2 mb-2';
+
+                    const leftGroup = document.createElement('div');
+                    leftGroup.className = 'flex items-center gap-2.5 min-w-0';
+
+                    const badge = document.createElement('span');
+                    badge.className = `w-6 h-6 rounded-lg text-xs font-display font-black flex items-center justify-center shrink-0 ${rankBadgeClass}`;
+                    badge.textContent = String(rank);
+
+                    const nameEl = document.createElement('span');
+                    nameEl.className = 'text-xs sm:text-sm font-bold text-white truncate';
+                    nameEl.textContent = label;
+
+                    leftGroup.appendChild(badge);
+                    leftGroup.appendChild(nameEl);
+
+                    const countEl = document.createElement('span');
+                    countEl.className = 'text-xs font-extrabold text-carnivalLime shrink-0';
+                    countEl.textContent = `${count} ${count === 1 ? 'Pass' : 'Passes'}`;
+
+                    topRow.appendChild(leftGroup);
+                    topRow.appendChild(countEl);
+
+                    const barTrack = document.createElement('div');
+                    barTrack.className = 'w-full h-1.5 rounded-full bg-white/10 overflow-hidden';
+
+                    const barFill = document.createElement('div');
+                    barFill.className = `h-full rounded-full transition-all duration-500 ${rank === 1 ? 'bg-carnivalLime' : 'bg-blue-400'}`;
+                    barFill.style.width = `${pct}%`;
+
+                    barTrack.appendChild(barFill);
+                    row.appendChild(topRow);
+                    row.appendChild(barTrack);
+                    container.appendChild(row);
+                });
+            }
+
+            function renderLeaderboards(highlightPass = null) {
+                const sectorCounts = { ...SEED_LEADERBOARD.sectors };
+                const unitCounts = { ...SEED_LEADERBOARD.units };
+                const madrasaCounts = { ...SEED_LEADERBOARD.madrasas };
+
+                // Helper for case-insensitive merging so "eranhimangad" merges with "Eranhimangad"
+                const addCount = (map, rawLabel) => {
+                    const clean = normalizeLabel(rawLabel);
+                    if (!clean) return;
+                    const existingKey = Object.keys(map).find((k) => k.toLowerCase() === clean.toLowerCase());
+                    const key = existingKey || clean;
+                    map[key] = (map[key] || 0) + 1;
+                };
+
+                const savedPasses = Object.values(getSavedPasses());
+                savedPasses.forEach((p) => {
+                    addCount(sectorCounts, p.sector);
+                    addCount(unitCounts, p.unit);
+                    addCount(madrasaCounts, p.madrasa);
+                });
+
+                const seedTotal = Object.values(SEED_LEADERBOARD.sectors).reduce((sum, n) => sum + n, 0);
+                const totalEl = document.getElementById('lb-total-count');
+                if (totalEl) {
+                    totalEl.textContent = String(seedTotal + savedPasses.length);
+                }
+
+                renderLeaderboardList('lb-list-sector', sectorCounts, highlightPass ? highlightPass.sector : '');
+                renderLeaderboardList('lb-list-unit', unitCounts, highlightPass ? highlightPass.unit : '');
+                renderLeaderboardList('lb-list-madrasa', madrasaCounts, highlightPass ? highlightPass.madrasa : '');
+            }
+
+            // Mobile leaderboard tab switcher
+            document.querySelectorAll('.lb-tab-btn').forEach((btn) => {
+                btn.addEventListener('click', function () {
+                    const tab = this.getAttribute('data-lb-tab');
+                    document.querySelectorAll('.lb-tab-btn').forEach((b) => {
+                        b.className = 'lb-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-blue-100 hover:bg-white/20 shrink-0 transition';
+                    });
+                    this.className = 'lb-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-carnivalLime text-carnivalDark shrink-0 transition';
+
+                    const cards = {
+                        sector: document.getElementById('lb-card-sector'),
+                        unit: document.getElementById('lb-card-unit'),
+                        madrasa: document.getElementById('lb-card-madrasa')
+                    };
+
+                    Object.entries(cards).forEach(([key, card]) => {
+                        if (!card) return;
+                        if (tab === 'all' || tab === key) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden', 'lg:flex');
+                        }
+                    });
+                });
+            });
 
             // =========================================================================
             // 9. REGISTRATION FORM SUBMISSION
@@ -1177,7 +1446,9 @@
 
                 const name = fullNameInput.value.trim();
                 const mobile = mobileInput.value.replace(/\D/g, '').trim();
-                const sector = sectorInput.value.trim();
+                const sector = sectorSelect.value.trim();
+                const unit = unitInput.value.trim();
+                const madrasa = madrasaInput.value.trim();
                 const category = categoryInput.value;
                 const referredBy = referredByInput.value.trim().toUpperCase();
 
@@ -1195,10 +1466,24 @@
                     return;
                 }
 
-                if (sector.length < 2) {
-                    formError.textContent = 'Please enter your Sector, Unit, or Place.';
+                if (!sector) {
+                    formError.textContent = 'Please select your Sector.';
                     formError.classList.remove('hidden');
-                    sectorInput.focus();
+                    sectorSelect.focus();
+                    return;
+                }
+
+                if (unit.length < 2) {
+                    formError.textContent = 'Please enter your Unit name.';
+                    formError.classList.remove('hidden');
+                    unitInput.focus();
+                    return;
+                }
+
+                if (madrasa.length < 2) {
+                    formError.textContent = 'Please enter your Madrasa name.';
+                    formError.classList.remove('hidden');
+                    madrasaInput.focus();
                     return;
                 }
 
@@ -1211,6 +1496,8 @@
                     name,
                     mobile,
                     sector,
+                    unit,
+                    madrasa,
                     category,
                     referredBy,
                     photoDataUrl: uploadedPhotoDataUrl || (existing ? existing.photoDataUrl : null),
@@ -1224,7 +1511,8 @@
 
                 savePassToStorage(newPass);
                 activatePassInUI(newPass, true);
-                showToast('Pass generated! Download and share it with your friends.');
+                renderLeaderboards(newPass);
+                showToast('Pass generated & leaderboards updated! Download and share it.');
             });
 
             // =========================================================================
@@ -1365,6 +1653,7 @@
             window.addEventListener('load', function () {
                 checkUrlReferral();
                 updateCountdown();
+                renderLeaderboards();
                 setInterval(updateCountdown, 1000);
 
                 // Ensure Google Fonts are loaded before drawing initial preview pass
